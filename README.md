@@ -131,5 +131,5 @@ The project history includes multiple contributors and AI-assisted development t
 
 Google Gemini is an external AI service used by the application. Provider and development-tool names describe dependencies, modeled platforms, or tooling; they should not be interpreted as project authorship or endorsement.
 
-No project-level license is currently included in this repository. Dependency licenses and any applicable third-party notices remain separate; this README does not grant a new license.
+This project is licensed under the [MIT License](./LICENSE). Dependency licenses and any applicable third-party notices remain separate.
 
