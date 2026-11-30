@@ -52,6 +52,44 @@ The browser audit path is:
 3. Request Gemini-assisted analysis.
 4. Persist the report and open the results dashboard.
 
+## Workflow Scheme Migration & Issue Hierarchy Engine
+
+Analyzes and verifies workflow configurations, issue type hierarchies, permission schemes, and state machine transition graphs during platform migrations from on-premise Data Center to Cloud.
+
+### Validate Workflow Configuration
+
+```typescript
+import { validateWorkflowScheme } from "./services/workflowMigrationService";
+
+const report = validateWorkflowScheme({
+  schemeId: "WF-ENG-CLOUD",
+  name: "Standard Issue Workflow",
+  initialStatus: "OPEN",
+  statuses: ["OPEN", "IN_PROGRESS", "REVIEW", "DONE"],
+  issueTypeHierarchy: [
+    { id: "subtask", name: "Sub-task", level: 0 },
+    { id: "story", name: "Story", level: 1 },
+    { id: "epic", name: "Epic", level: 2 },
+  ],
+  transitions: [
+    { id: "t1", name: "Start Work", fromStatus: "OPEN", toStatus: "IN_PROGRESS" },
+    { id: "t2", name: "Review", fromStatus: "IN_PROGRESS", toStatus: "REVIEW" },
+    { id: "t3", name: "Complete", fromStatus: "REVIEW", toStatus: "DONE" },
+  ],
+  permissionScheme: {
+    schemeId: "PERM-01",
+    grants: [{ permission: "ADMINISTER_PROJECTS", grantedTo: "project-admins" }],
+  },
+});
+
+console.log(`Cutover Readiness: ${report.readinessScore}% (${report.status})`);
+```
+
+### Operational Limits
+
+- Verifies state transition graphs, reachability, and permission grants; does not directly execute live REST API mutations against Jira Cloud.
+- Custom Groovy script validators require manual translation into native Cloud Automation expressions.
+
 ## Run the frontend locally
 
 Use **Node.js 22**, matching the checked-in CI workflow, and npm.
