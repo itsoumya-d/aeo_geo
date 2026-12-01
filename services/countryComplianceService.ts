@@ -1,0 +1,257 @@
+/**
+ * Country Compliance Pack Loader & Evaluator
+ * Evaluates website governance, disclosure, consent, and data-protection signals
+ * against data-driven statutory rules loaded from packs/<country>/rules.json.
+ */
+
+import dePackData from '../packs/de/rules.json';
+import usPackData from '../packs/us/rules.json';
+
+export type SupportedCountry = 'us' | 'de';
+
+export interface CountryRule {
+  id: string;
+  decides: string;
+  values: Record<string, unknown>;
+  source_url: string;
+  checked_on: string;
+}
+
+export interface CountryPack {
+  country: string;
+  name: string;
+  rules_as_of: string;
+  rules: CountryRule[];
+}
+
+export interface WebsiteGovernanceInput {
+  domain: string;
+  isCommercialDigitalService?: boolean;
+  isLegalEntity?: boolean;
+  hasPrivacyPolicyLink?: boolean;
+  hasNoticeAtCollection?: boolean;
+  sellsOrSharesPersonalInfo?: boolean;
+  hasDoNotSellOrShareLink?: boolean;
+  supportsAnnualDisclosureRequests?: number;
+  impressum?: {
+    legalName?: string;
+    streetAddress?: string;
+    email?: string;
+    legalForm?: string;
+    authorizedRepresentative?: string;
+    registerNumber?: string;
+    vatId?: string;
+  };
+  cookies?: {
+    usesNonEssentialTracking?: boolean;
+    hasPriorGdprConsent?: boolean;
+  };
+  dataProtection?: {
+    automatedProcessingStaffCount?: number;
+    requiresDpiaArt35?: boolean;
+    commercialTransferOrMarketResearch?: boolean;
+    hasDesignatedDpo?: boolean;
+  };
+}
+
+export interface RuleCheckFinding {
+  ruleId: string;
+  passed: boolean;
+  summary: string;
+  sourceUrl: string;
+}
+
+export interface CountryComplianceReport {
+  country: SupportedCountry;
+  countryName: string;
+  rulesAsOf: string;
+  domain: string;
+  compliant: boolean;
+  findings: RuleCheckFinding[];
+  passedCount: number;
+  failedCount: number;
+}
+
+export class UnsupportedCountryError extends Error {
+  constructor(country: string) {
+    super(`Unsupported country pack "${country}". Supported countries: us, de.`);
+    this.name = 'UnsupportedCountryError';
+  }
+}
+
+export class InvalidComplianceInputError extends Error {
+  constructor(message: string) {
+    super(message);
+    this.name = 'InvalidComplianceInputError';
+  }
+}
+
+const COUNTRY_PACKS: Record<SupportedCountry, CountryPack> = {
+  us: usPackData as CountryPack,
+  de: dePackData as CountryPack,
+};
+
+/**
+ * Loads the statutory compliance rules pack for the explicitly selected country.
+ * Defaults to "us" (baseline rules); throws UnsupportedCountryError for unknown codes.
+ */
+export function loadCountryPack(country: string = 'us'): CountryPack {
+  if (typeof country !== 'string' || !country.trim()) {
+    throw new UnsupportedCountryError(String(country ?? ''));
+  }
+
+  const normalized = country.trim().toLowerCase() as SupportedCountry;
+  const pack = COUNTRY_PACKS[normalized];
+  if (!pack || !Array.isArray(pack.rules) || pack.rules.length === 0) {
+    throw new UnsupportedCountryError(country);
+  }
+
+  return pack;
+}
+
+function getRule(pack: CountryPack, ruleId: string): CountryRule {
+  const rule = pack.rules.find((item) => item.id === ruleId);
+  if (!rule) {
+    throw new InvalidComplianceInputError(`Missing rule "${ruleId}" in country pack "${pack.country}".`);
+  }
+  return rule;
+}
+
+function evaluateUsPack(pack: CountryPack, input: WebsiteGovernanceInput): RuleCheckFinding[] {
+  const noticeRule = getRule(pack, 'US-CCPA-NOTICE-COLLECTION');
+  const rightToKnowRule = getRule(pack, 'US-CCPA-RIGHT-TO-KNOW');
+
+  const needPrivacyLink = Boolean(noticeRule.values.require_privacy_policy_link);
+  const needNoticeAtCollection = Boolean(noticeRule.values.require_notice_at_collection);
+  const needOptOutWhenSelling = Boolean(noticeRule.values.require_opt_out_when_selling_or_sharing);
+
+  const missingNoticeItems: string[] = [];
+  if (needPrivacyLink && !input.hasPrivacyPolicyLink) missingNoticeItems.push('privacy policy link');
+  if (needNoticeAtCollection && !input.hasNoticeAtCollection) missingNoticeItems.push('notice at collection');
+  if (needOptOutWhenSelling && input.sellsOrSharesPersonalInfo && !input.hasDoNotSellOrShareLink) {
+    missingNoticeItems.push('Do Not Sell or Share link');
+  }
+
+  const requiredFreeRequests = Number(rightToKnowRule.values.free_requests_per_year ?? 2);
+  const supportedRequests = input.supportsAnnualDisclosureRequests ?? requiredFreeRequests;
+  const disclosureOk = supportedRequests >= requiredFreeRequests;
+
+  return [
+    {
+      ruleId: noticeRule.id,
+      passed: missingNoticeItems.length === 0,
+      summary:
+        missingNoticeItems.length === 0
+          ? 'CCPA Notice at Collection and Privacy Policy disclosures present.'
+          : `Missing CCPA notice elements: ${missingNoticeItems.join(', ')}.`,
+      sourceUrl: noticeRule.source_url,
+    },
+    {
+      ruleId: rightToKnowRule.id,
+      passed: disclosureOk,
+      summary: disclosureOk
+        ? `Supports >= ${requiredFreeRequests} free annual Right to Know requests.`
+        : `Supports ${supportedRequests} annual free requests; CCPA requires at least ${requiredFreeRequests}.`,
+      sourceUrl: rightToKnowRule.source_url,
+    },
+  ];
+}
+
+function evaluateDePack(pack: CountryPack, input: WebsiteGovernanceInput): RuleCheckFinding[] {
+  const ddgRule = getRule(pack, 'DE-DDG-5-IMPRESSUM');
+  const ttddgRule = getRule(pack, 'DE-TDDDG-25-CONSENT');
+  const bdsgRule = getRule(pack, 'DE-BDSG-38-DPO');
+
+  const isCommercial = input.isCommercialDigitalService !== false;
+  const imp = input.impressum ?? {};
+  const missingImpressum: string[] = [];
+
+  if (isCommercial && Boolean(ddgRule.values.applies_to_commercial_digital_service)) {
+    if (!imp.legalName?.trim()) missingImpressum.push('legalName');
+    if (!imp.streetAddress?.trim()) missingImpressum.push('streetAddress');
+    if (!imp.email?.trim()) missingImpressum.push('email');
+    if (input.isLegalEntity) {
+      if (!imp.legalForm?.trim()) missingImpressum.push('legalForm');
+      if (!imp.authorizedRepresentative?.trim()) missingImpressum.push('authorizedRepresentative');
+    }
+  }
+
+  const usesNonEssential = Boolean(input.cookies?.usesNonEssentialTracking);
+  const hasPriorConsent = Boolean(input.cookies?.hasPriorGdprConsent);
+  const requirePriorConsent = Boolean(ttddgRule.values.require_prior_consent_for_non_essential);
+  const consentOk = !requirePriorConsent || !usesNonEssential || hasPriorConsent;
+
+  const staffThreshold = Number(bdsgRule.values.automated_processing_staff_threshold ?? 20);
+  const staffCount = input.dataProtection?.automatedProcessingStaffCount ?? 0;
+  const requiresDpia = Boolean(input.dataProtection?.requiresDpiaArt35) && Boolean(bdsgRule.values.always_required_if_dpia_art35);
+  const commercialResearch =
+    Boolean(input.dataProtection?.commercialTransferOrMarketResearch) &&
+    Boolean(bdsgRule.values.always_required_if_commercial_transfer_or_market_research);
+  const dpoMandatory = staffCount >= staffThreshold || requiresDpia || commercialResearch;
+  const dpoOk = !dpoMandatory || Boolean(input.dataProtection?.hasDesignatedDpo);
+
+  return [
+    {
+      ruleId: ddgRule.id,
+      passed: missingImpressum.length === 0,
+      summary:
+        missingImpressum.length === 0
+          ? '§ 5 DDG Impressum disclosures satisfied.'
+          : `Missing § 5 DDG Impressum disclosures: ${missingImpressum.join(', ')}.`,
+      sourceUrl: ddgRule.source_url,
+    },
+    {
+      ruleId: ttddgRule.id,
+      passed: consentOk,
+      summary: consentOk
+        ? '§ 25 TDDDG terminal-storage consent satisfied.'
+        : 'Non-essential cookies or tracking active without prior GDPR consent (§ 25 Abs. 1 TDDDG).',
+      sourceUrl: ttddgRule.source_url,
+    },
+    {
+      ruleId: bdsgRule.id,
+      passed: dpoOk,
+      summary: dpoOk
+        ? `§ 38 BDSG DPO requirement satisfied (staff=${staffCount}, threshold=${staffThreshold}).`
+        : `Designated Data Protection Officer required under § 38 BDSG (staff=${staffCount}, threshold=${staffThreshold}).`,
+      sourceUrl: bdsgRule.source_url,
+    },
+  ];
+}
+
+/**
+ * Evaluates a website governance profile against the selected country's statutory pack.
+ */
+export function evaluateCountryCompliance(
+  input: WebsiteGovernanceInput,
+  country: string = 'us',
+): CountryComplianceReport {
+  if (!input || typeof input !== 'object' || !input.domain?.trim()) {
+    throw new InvalidComplianceInputError('A non-empty domain is required for compliance evaluation.');
+  }
+
+  const staffCount = input.dataProtection?.automatedProcessingStaffCount;
+  if (staffCount !== undefined && (!Number.isFinite(staffCount) || staffCount < 0)) {
+    throw new InvalidComplianceInputError('automatedProcessingStaffCount must be a non-negative finite number.');
+  }
+
+  const pack = loadCountryPack(country);
+  const findings =
+    pack.country === 'de'
+      ? evaluateDePack(pack, input)
+      : evaluateUsPack(pack, input);
+
+  const passedCount = findings.filter((item) => item.passed).length;
+  const failedCount = findings.length - passedCount;
+
+  return {
+    country: pack.country as SupportedCountry,
+    countryName: pack.name,
+    rulesAsOf: pack.rules_as_of,
+    domain: input.domain.trim().toLowerCase(),
+    compliant: failedCount === 0,
+    findings,
+    passedCount,
+    failedCount,
+  };
+}

@@ -1,0 +1,30 @@
+{
+  "country": "us",
+  "name": "United States",
+  "rules_as_of": "2026-12-01",
+  "rules": [
+    {
+      "id": "US-CCPA-NOTICE-COLLECTION",
+      "decides": "Whether a covered commercial website provides a Notice at Collection and Privacy Policy link before or at personal information collection, plus a Do Not Sell or Share link when selling/sharing data",
+      "values": {
+        "require_privacy_policy_link": true,
+        "require_notice_at_collection": true,
+        "require_opt_out_when_selling_or_sharing": true
+      },
+      "source_url": "https://oag.ca.gov/privacy/ccpa",
+      "checked_on": "2026-12-01"
+    },
+    {
+      "id": "US-CCPA-RIGHT-TO-KNOW",
+      "decides": "Annual free-of-charge consumer disclosure request allowance and disclosure categories under California Civil Code / CCPA",
+      "values": {
+        "free_requests_per_year": 2,
+        "supports_right_to_delete": true,
+        "supports_right_to_correct": true,
+        "supports_gpc_opt_out": true
+      },
+      "source_url": "https://oag.ca.gov/privacy/ccpa",
+      "checked_on": "2026-12-01"
+    }
+  ]
+}
