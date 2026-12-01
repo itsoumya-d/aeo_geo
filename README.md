@@ -133,6 +133,55 @@ For Supabase-backed workflows, apply and review the repository's [migrations](./
 
 A successful static build does not verify authentication, provider access, crawling, billing, or database policies. Validate those flows against the target deployment before relying on them.
 
+## Country Compliance Packs
+
+Jurisdiction-specific digital compliance rules are stored as data under `packs/<country>/rules.json` and locked to their official statutory/regulator URLs in [`sources.lock.json`](./sources.lock.json) (`rules as of 2026-12-01`). The country is always explicitly selected via `country` (`"us"` default; unknown codes throw `UnsupportedCountryError`).
+
+Not legal or tax advice - check the official source.
+
+| Country | Code | Pack File | Official Authorities Read | Rules As Of |
+| --- | --- | --- | --- | --- |
+| United States | `us` (default) | [`packs/us/rules.json`](./packs/us/rules.json) | California DOJ Office of the Attorney General (CCPA) | 2026-12-01 |
+| Germany | `de` | [`packs/de/rules.json`](./packs/de/rules.json) | Federal Ministry of Justice (`gesetze-im-internet.de`: DDG § 5, TDDDG § 25, BDSG § 38) | 2026-12-01 |
+
+### Evaluate Website Governance by Country
+
+```typescript
+import { evaluateCountryCompliance } from "./services/countryComplianceService";
+
+const report = evaluateCountryCompliance(
+  {
+    domain: "shop.example.de",
+    isCommercialDigitalService: true,
+    isLegalEntity: true,
+    impressum: {
+      legalName: "Beispiel GmbH",
+      streetAddress: "Friedrichstrasse 10, 10117 Berlin",
+      email: "kontakt@example.de",
+      legalForm: "GmbH",
+      authorizedRepresentative: "Max Mustermann",
+    },
+    cookies: {
+      usesNonEssentialTracking: true,
+      hasPriorGdprConsent: true,
+    },
+    dataProtection: {
+      automatedProcessingStaffCount: 19,
+      hasDesignatedDpo: false,
+    },
+  },
+  "de",
+);
+
+console.log(`DE Compliance: ${report.compliant} (${report.passedCount}/${report.findings.length})`);
+```
+
+### Not covered yet
+
+- German **Medienstaatsvertrag (§ 18 MStV)** editorial responsibility disclosures and state-level press law rules.
+- German **Barrierefreiheitsstärkungsgesetz (BFSG)** WCAG/EN 301 549 accessibility enforcement thresholds.
+- Country-specific EU GDPR supervisory fine matrices across individual German federal states (Landesdatenschutzbeauftragte).
+
 ## Testing and verification
 
 ```bash

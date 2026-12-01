@@ -1,0 +1,40 @@
+{
+  "checked_on": "2026-12-01",
+  "sources": [
+    {
+      "rule_id": "US-CCPA-NOTICE-COLLECTION",
+      "country": "us",
+      "title": "California Consumer Privacy Act (CCPA) — Required Notices & Rights",
+      "source_url": "https://oag.ca.gov/privacy/ccpa",
+      "checked_on": "2026-12-01"
+    },
+    {
+      "rule_id": "US-CCPA-RIGHT-TO-KNOW",
+      "country": "us",
+      "title": "California Consumer Privacy Act (CCPA) — Right to Know (up to twice a year free of charge)",
+      "source_url": "https://oag.ca.gov/privacy/ccpa",
+      "checked_on": "2026-12-01"
+    },
+    {
+      "rule_id": "DE-DDG-5-IMPRESSUM",
+      "country": "de",
+      "title": "Digitale-Dienste-Gesetz (DDG) § 5 — Allgemeine Informationspflichten",
+      "source_url": "https://www.gesetze-im-internet.de/ddg/__5.html",
+      "checked_on": "2026-12-01"
+    },
+    {
+      "rule_id": "DE-TDDDG-25-CONSENT",
+      "country": "de",
+      "title": "Telekommunikation-Digitale-Dienste-Datenschutz-Gesetz (TDDDG) § 25 — Schutz der Privatsphäre bei Endeinrichtungen",
+      "source_url": "https://www.gesetze-im-internet.de/ttdsg/__25.html",
+      "checked_on": "2026-12-01"
+    },
+    {
+      "rule_id": "DE-BDSG-38-DPO",
+      "country": "de",
+      "title": "Bundesdatenschutzgesetz (BDSG) § 38 — Datenschutzbeauftragte nichtöffentlicher Stellen",
+      "source_url": "https://www.gesetze-im-internet.de/bdsg_2018/__38.html",
+      "checked_on": "2026-12-01"
+    }
+  ]
+}

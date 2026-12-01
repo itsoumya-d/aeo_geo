@@ -1,0 +1,53 @@
+{
+  "country": "de",
+  "name": "Germany",
+  "rules_as_of": "2026-12-01",
+  "rules": [
+    {
+      "id": "DE-DDG-5-IMPRESSUM",
+      "decides": "Whether a commercial digital service website continuously displays mandatory Impressum disclosures (name, establishment address, rapid electronic contact including email, legal form and representative if legal entity, commercial register and VAT ID where assigned)",
+      "values": {
+        "applies_to_commercial_digital_service": true,
+        "required_fields": [
+          "legal_name",
+          "street_address",
+          "email"
+        ],
+        "conditional_fields": [
+          "legal_form",
+          "authorized_representative",
+          "register_number",
+          "vat_id"
+        ],
+        "must_be_easily_recognizable_and_directly_reachable": true
+      },
+      "source_url": "https://www.gesetze-im-internet.de/ddg/__5.html",
+      "checked_on": "2026-12-01"
+    },
+    {
+      "id": "DE-TDDDG-25-CONSENT",
+      "decides": "Whether storing or reading non-essential information (such as analytics or marketing cookies) on end-user terminal equipment is gated on clear, informed prior GDPR consent, with exemptions only for transmission or strictly necessary user-requested digital services",
+      "values": {
+        "require_prior_consent_for_non_essential": true,
+        "consent_standard": "EU-GDPR-2016-679",
+        "exempt_purposes": [
+          "transmission_only",
+          "strictly_necessary_user_requested"
+        ]
+      },
+      "source_url": "https://www.gesetze-im-internet.de/ttdsg/__25.html",
+      "checked_on": "2026-12-01"
+    },
+    {
+      "id": "DE-BDSG-38-DPO",
+      "decides": "Whether a non-public controller or processor must designate a Data Protection Officer (Datenschutzbeauftragte) based on automated-processing headcount threshold or mandatory trigger activities",
+      "values": {
+        "automated_processing_staff_threshold": 20,
+        "always_required_if_dpia_art35": true,
+        "always_required_if_commercial_transfer_or_market_research": true
+      },
+      "source_url": "https://www.gesetze-im-internet.de/bdsg_2018/__38.html",
+      "checked_on": "2026-12-01"
+    }
+  ]
+}
