@@ -165,4 +165,106 @@ describe('Country Compliance Pack Engine (US baseline + DE Germany)', () => {
       ),
     ).toThrowError(InvalidComplianceInputError);
   });
+
+  it('NL-BW-3-15D-DISCLOSURE: validates KvK, phone, address, and btw-id disclosures (https://ondernemersplein.overheid.nl/wetten-en-regels/regels-voor-bedrijfscorrespondentie/)', () => {
+    const missing = evaluateCountryCompliance(
+      {
+        domain: 'shop.example.nl',
+        sellsOnlineServices: true,
+        impressum: {
+          legalName: 'Voorbeeld B.V.',
+          streetAddress: 'Herengracht 100, Amsterdam',
+          email: 'info@example.nl',
+        },
+        cookies: { usesNonEssentialTracking: false },
+        dataProtection: { dataBreachNotifyHours: 48 },
+      },
+      'nl',
+    );
+    expect(missing.compliant).toBe(false);
+    const finding = missing.findings.find((f) => f.ruleId === 'NL-BW-3-15D-DISCLOSURE');
+    expect(finding?.passed).toBe(false);
+    expect(finding?.sourceUrl).toBe(
+      'https://ondernemersplein.overheid.nl/wetten-en-regels/regels-voor-bedrijfscorrespondentie/',
+    );
+
+    const complete = evaluateCountryCompliance(
+      {
+        domain: 'shop.example.nl',
+        sellsOnlineServices: true,
+        impressum: {
+          legalName: 'Voorbeeld B.V.',
+          streetAddress: 'Herengracht 100, Amsterdam',
+          email: 'info@example.nl',
+          phone: '+31 20 123 4567',
+          registerNumber: '64193632',
+          vatId: 'NL123456789B01',
+        },
+        cookies: { usesNonEssentialTracking: false },
+        dataProtection: { dataBreachNotifyHours: 72 },
+      },
+      'nl',
+    );
+    expect(complete.country).toBe('nl');
+    expect(complete.compliant).toBe(true);
+    expect(complete.passedCount).toBe(3);
+  });
+
+  it('NL-TW-11-7A-COOKIES: requires prior consent for non-essential tracking cookies (https://www.autoriteitpersoonsgegevens.nl/en/themes/internet-and-smart-devices/cookies)', () => {
+    const blocked = evaluateCountryCompliance(
+      {
+        domain: 'track.example.nl',
+        impressum: {
+          legalName: 'Data B.V.',
+          streetAddress: 'Keizersgracht 50, Amsterdam',
+          email: 'privacy@example.nl',
+          phone: '+31 20 555 0100',
+          registerNumber: '12345678',
+        },
+        cookies: { usesNonEssentialTracking: true, hasPriorGdprConsent: false },
+        dataProtection: { dataBreachNotifyHours: 24 },
+      },
+      'nl',
+    );
+    expect(blocked.compliant).toBe(false);
+    const cookieFinding = blocked.findings.find((f) => f.ruleId === 'NL-TW-11-7A-COOKIES');
+    expect(cookieFinding?.passed).toBe(false);
+    expect(cookieFinding?.sourceUrl).toBe(
+      'https://www.autoriteitpersoonsgegevens.nl/en/themes/internet-and-smart-devices/cookies',
+    );
+  });
+
+  it('NL-AVG-33-DATALEK-72H: enforces 72-hour Autoriteit Persoonsgegevens breach SLA and rejects invalid hours (https://www.autoriteitpersoonsgegevens.nl/themas/beveiliging/datalekken/zo-meldt-u-een-datalek)', () => {
+    const late = evaluateCountryCompliance(
+      {
+        domain: 'cloud.example.nl',
+        impressum: {
+          legalName: 'Cloud B.V.',
+          streetAddress: 'Damrak 1, Amsterdam',
+          email: 'sec@example.nl',
+          phone: '+31 20 777 8899',
+          registerNumber: '87654321',
+        },
+        cookies: { usesNonEssentialTracking: true, hasPriorGdprConsent: true },
+        dataProtection: { dataBreachNotifyHours: 96 },
+      },
+      'nl',
+    );
+    expect(late.compliant).toBe(false);
+    const slaFinding = late.findings.find((f) => f.ruleId === 'NL-AVG-33-DATALEK-72H');
+    expect(slaFinding?.passed).toBe(false);
+    expect(slaFinding?.sourceUrl).toBe(
+      'https://www.autoriteitpersoonsgegevens.nl/themas/beveiliging/datalekken/zo-meldt-u-een-datalek',
+    );
+
+    expect(() =>
+      evaluateCountryCompliance(
+        {
+          domain: 'cloud.example.nl',
+          dataProtection: { dataBreachNotifyHours: 0 },
+        },
+        'nl',
+      ),
+    ).toThrowError(InvalidComplianceInputError);
+  });
 });

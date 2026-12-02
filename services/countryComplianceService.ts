@@ -5,9 +5,10 @@
  */
 
 import dePackData from '../packs/de/rules.json';
+import nlPackData from '../packs/nl/rules.json';
 import usPackData from '../packs/us/rules.json';
 
-export type SupportedCountry = 'us' | 'de';
+export type SupportedCountry = 'us' | 'de' | 'nl';
 
 export interface CountryRule {
   id: string;
@@ -28,6 +29,7 @@ export interface WebsiteGovernanceInput {
   domain: string;
   isCommercialDigitalService?: boolean;
   isLegalEntity?: boolean;
+  sellsOnlineServices?: boolean;
   hasPrivacyPolicyLink?: boolean;
   hasNoticeAtCollection?: boolean;
   sellsOrSharesPersonalInfo?: boolean;
@@ -37,6 +39,7 @@ export interface WebsiteGovernanceInput {
     legalName?: string;
     streetAddress?: string;
     email?: string;
+    phone?: string;
     legalForm?: string;
     authorizedRepresentative?: string;
     registerNumber?: string;
@@ -51,6 +54,7 @@ export interface WebsiteGovernanceInput {
     requiresDpiaArt35?: boolean;
     commercialTransferOrMarketResearch?: boolean;
     hasDesignatedDpo?: boolean;
+    dataBreachNotifyHours?: number;
   };
 }
 
@@ -74,7 +78,7 @@ export interface CountryComplianceReport {
 
 export class UnsupportedCountryError extends Error {
   constructor(country: string) {
-    super(`Unsupported country pack "${country}". Supported countries: us, de.`);
+    super(`Unsupported country pack "${country}". Supported countries: us, de, nl.`);
     this.name = 'UnsupportedCountryError';
   }
 }
@@ -89,6 +93,7 @@ export class InvalidComplianceInputError extends Error {
 const COUNTRY_PACKS: Record<SupportedCountry, CountryPack> = {
   us: usPackData as CountryPack,
   de: dePackData as CountryPack,
+  nl: nlPackData as CountryPack,
 };
 
 /**
@@ -219,6 +224,64 @@ function evaluateDePack(pack: CountryPack, input: WebsiteGovernanceInput): RuleC
   ];
 }
 
+function evaluateNlPack(pack: CountryPack, input: WebsiteGovernanceInput): RuleCheckFinding[] {
+  const disclosureRule = getRule(pack, 'NL-BW-3-15D-DISCLOSURE');
+  const cookieRule = getRule(pack, 'NL-TW-11-7A-COOKIES');
+  const datalekRule = getRule(pack, 'NL-AVG-33-DATALEK-72H');
+
+  const isCommercial = input.isCommercialDigitalService !== false;
+  const imp = input.impressum ?? {};
+  const missingDisclosure: string[] = [];
+
+  if (isCommercial && Boolean(disclosureRule.values.applies_to_commercial_digital_service)) {
+    if (!imp.legalName?.trim()) missingDisclosure.push('legalName');
+    if (!imp.streetAddress?.trim()) missingDisclosure.push('streetAddress');
+    if (!imp.email?.trim()) missingDisclosure.push('email');
+    if (!imp.phone?.trim()) missingDisclosure.push('phone');
+    if (!imp.registerNumber?.trim()) missingDisclosure.push('registerNumber');
+    if (input.sellsOnlineServices && !imp.vatId?.trim()) {
+      missingDisclosure.push('vatId');
+    }
+  }
+
+  const usesNonEssential = Boolean(input.cookies?.usesNonEssentialTracking);
+  const hasPriorConsent = Boolean(input.cookies?.hasPriorGdprConsent);
+  const requirePriorConsent = Boolean(cookieRule.values.require_prior_consent_for_non_essential);
+  const consentOk = !requirePriorConsent || !usesNonEssential || hasPriorConsent;
+
+  const maxHours = Number(datalekRule.values.max_notification_hours ?? 72);
+  const notifyHours = input.dataProtection?.dataBreachNotifyHours;
+  const slaOk = notifyHours !== undefined && notifyHours > 0 && notifyHours <= maxHours;
+
+  return [
+    {
+      ruleId: disclosureRule.id,
+      passed: missingDisclosure.length === 0,
+      summary:
+        missingDisclosure.length === 0
+          ? 'Art. 3:15d BW & KvK website identity disclosures satisfied.'
+          : `Missing Dutch website disclosures: ${missingDisclosure.join(', ')}.`,
+      sourceUrl: disclosureRule.source_url,
+    },
+    {
+      ruleId: cookieRule.id,
+      passed: consentOk,
+      summary: consentOk
+        ? 'Telecommunicatiewet Art. 11.7a cookie consent satisfied.'
+        : 'Non-essential tracking cookies active without prior consent (Telecommunicatiewet Art. 11.7a).',
+      sourceUrl: cookieRule.source_url,
+    },
+    {
+      ruleId: datalekRule.id,
+      passed: slaOk,
+      summary: slaOk
+        ? `Autoriteit Persoonsgegevens breach notification SLA (${notifyHours}h) <= ${maxHours}h.`
+        : `Missing or exceeded AP breach notification SLA (must be <= ${maxHours}h, got ${notifyHours ?? 'unset'}).`,
+      sourceUrl: datalekRule.source_url,
+    },
+  ];
+}
+
 /**
  * Evaluates a website governance profile against the selected country's statutory pack.
  */
@@ -235,11 +298,20 @@ export function evaluateCountryCompliance(
     throw new InvalidComplianceInputError('automatedProcessingStaffCount must be a non-negative finite number.');
   }
 
+  const notifyHours = input.dataProtection?.dataBreachNotifyHours;
+  if (notifyHours !== undefined && (!Number.isFinite(notifyHours) || notifyHours <= 0)) {
+    throw new InvalidComplianceInputError('dataBreachNotifyHours must be a positive finite number.');
+  }
+
   const pack = loadCountryPack(country);
-  const findings =
-    pack.country === 'de'
-      ? evaluateDePack(pack, input)
-      : evaluateUsPack(pack, input);
+  let findings: RuleCheckFinding[];
+  if (pack.country === 'de') {
+    findings = evaluateDePack(pack, input);
+  } else if (pack.country === 'nl') {
+    findings = evaluateNlPack(pack, input);
+  } else {
+    findings = evaluateUsPack(pack, input);
+  }
 
   const passedCount = findings.filter((item) => item.passed).length;
   const failedCount = findings.length - passedCount;

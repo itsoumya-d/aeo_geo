@@ -135,7 +135,7 @@ A successful static build does not verify authentication, provider access, crawl
 
 ## Country Compliance Packs
 
-Jurisdiction-specific digital compliance rules are stored as data under `packs/<country>/rules.json` and locked to their official statutory/regulator URLs in [`sources.lock.json`](./sources.lock.json) (`rules as of 2026-12-01`). The country is always explicitly selected via `country` (`"us"` default; unknown codes throw `UnsupportedCountryError`).
+Jurisdiction-specific digital compliance rules are stored as data under `packs/<country>/rules.json` and locked to their official statutory/regulator URLs in [`sources.lock.json`](./sources.lock.json) (`rules as of 2026-12-02`). The country is always explicitly selected via `country` (`"us"` default; unknown codes throw `UnsupportedCountryError`).
 
 Not legal or tax advice - check the official source.
 
@@ -143,6 +143,7 @@ Not legal or tax advice - check the official source.
 | --- | --- | --- | --- | --- |
 | United States | `us` (default) | [`packs/us/rules.json`](./packs/us/rules.json) | California DOJ Office of the Attorney General (CCPA) | 2026-12-01 |
 | Germany | `de` | [`packs/de/rules.json`](./packs/de/rules.json) | Federal Ministry of Justice (`gesetze-im-internet.de`: DDG § 5, TDDDG § 25, BDSG § 38) | 2026-12-01 |
+| Netherlands | `nl` | [`packs/nl/rules.json`](./packs/nl/rules.json) | Ondernemersplein / RVO (`3:15d BW` / KvK / btw-id) & Autoriteit Persoonsgegevens (Cookies Art. 11.7a Tw, Datalek 72h SLA) | 2026-12-02 |
 
 ### Evaluate Website Governance by Country
 
@@ -181,6 +182,7 @@ console.log(`DE Compliance: ${report.compliant} (${report.passedCount}/${report.
 - German **Medienstaatsvertrag (§ 18 MStV)** editorial responsibility disclosures and state-level press law rules.
 - German **Barrierefreiheitsstärkungsgesetz (BFSG)** WCAG/EN 301 549 accessibility enforcement thresholds.
 - Country-specific EU GDPR supervisory fine matrices across individual German federal states (Landesdatenschutzbeauftragte).
+- Dutch 14-day consumer cooling-off period (*wettelijke bedenktijd*), pricing rules, and online platform seller verification duties (ACM / EU DSA).
 
 ## Testing and verification
 
