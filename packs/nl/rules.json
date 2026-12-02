@@ -1,0 +1,48 @@
+{
+  "country": "nl",
+  "name": "Netherlands",
+  "rules_as_of": "2026-12-02",
+  "rules": [
+    {
+      "id": "NL-BW-3-15D-DISCLOSURE",
+      "decides": "Whether a Dutch business website displays mandatory statutory disclosures (legal/trade name, visiting address unless shielded, email, phone, KvK number, and btw-id for online services)",
+      "values": {
+        "applies_to_commercial_digital_service": true,
+        "required_fields": [
+          "legal_name",
+          "street_address",
+          "email",
+          "phone",
+          "kvk_number"
+        ],
+        "conditional_online_sales_fields": [
+          "vat_id"
+        ]
+      },
+      "source_url": "https://ondernemersplein.overheid.nl/wetten-en-regels/regels-voor-bedrijfscorrespondentie/",
+      "checked_on": "2026-12-02"
+    },
+    {
+      "id": "NL-TW-11-7A-COOKIES",
+      "decides": "Whether non-essential tracking cookies require prior informed consent under Telecommunicatiewet Art. 11.7a, exempting only functional and privacy-minimal analytics cookies",
+      "values": {
+        "require_prior_consent_for_non_essential": true,
+        "exempt_categories": [
+          "functional",
+          "limited_analytics_privacy_minimal"
+        ]
+      },
+      "source_url": "https://www.autoriteitpersoonsgegevens.nl/en/themes/internet-and-smart-devices/cookies",
+      "checked_on": "2026-12-02"
+    },
+    {
+      "id": "NL-AVG-33-DATALEK-72H",
+      "decides": "Whether the organisation's incident response SLA notifies the Autoriteit Persoonsgegevens within 72 hours after awareness of a reportable data breach (datalek)",
+      "values": {
+        "max_notification_hours": 72
+      },
+      "source_url": "https://www.autoriteitpersoonsgegevens.nl/themas/beveiliging/datalekken/zo-meldt-u-een-datalek",
+      "checked_on": "2026-12-02"
+    }
+  ]
+}

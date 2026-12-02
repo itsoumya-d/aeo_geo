@@ -1,5 +1,5 @@
 {
-  "checked_on": "2026-12-01",
+  "checked_on": "2026-12-02",
   "sources": [
     {
       "rule_id": "US-CCPA-NOTICE-COLLECTION",
@@ -35,6 +35,27 @@
       "title": "Bundesdatenschutzgesetz (BDSG) § 38 — Datenschutzbeauftragte nichtöffentlicher Stellen",
       "source_url": "https://www.gesetze-im-internet.de/bdsg_2018/__38.html",
       "checked_on": "2026-12-01"
+    },
+    {
+      "rule_id": "NL-BW-3-15D-DISCLOSURE",
+      "country": "nl",
+      "title": "Ondernemersplein (RVO) — Regels voor bedrijfscorrespondentie & verplichte gegevens op website (3:15d BW / KvK / btw-id)",
+      "source_url": "https://ondernemersplein.overheid.nl/wetten-en-regels/regels-voor-bedrijfscorrespondentie/",
+      "checked_on": "2026-12-02"
+    },
+    {
+      "rule_id": "NL-TW-11-7A-COOKIES",
+      "country": "nl",
+      "title": "Autoriteit Persoonsgegevens — Cookies (Telecommunicatiewet Art. 11.7a prior consent & exceptions)",
+      "source_url": "https://www.autoriteitpersoonsgegevens.nl/en/themes/internet-and-smart-devices/cookies",
+      "checked_on": "2026-12-02"
+    },
+    {
+      "rule_id": "NL-AVG-33-DATALEK-72H",
+      "country": "nl",
+      "title": "Autoriteit Persoonsgegevens — Zo meldt u een datalek (AVG Art. 33 72-uur meldplicht)",
+      "source_url": "https://www.autoriteitpersoonsgegevens.nl/themas/beveiliging/datalekken/zo-meldt-u-een-datalek",
+      "checked_on": "2026-12-02"
     }
   ]
 }
