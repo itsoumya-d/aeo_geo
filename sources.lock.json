@@ -1,5 +1,5 @@
 {
-  "checked_on": "2026-12-02",
+  "checked_on": "2026-12-04",
   "sources": [
     {
       "rule_id": "US-CCPA-NOTICE-COLLECTION",
@@ -56,6 +56,27 @@
       "title": "Autoriteit Persoonsgegevens — Zo meldt u een datalek (AVG Art. 33 72-uur meldplicht)",
       "source_url": "https://www.autoriteitpersoonsgegevens.nl/themas/beveiliging/datalekken/zo-meldt-u-een-datalek",
       "checked_on": "2026-12-02"
+    },
+    {
+      "rule_id": "SG-PDPA-ACCOUNTABILITY-DPO",
+      "country": "sg",
+      "title": "PDPC — Data Protection Obligations (Accountability, DPO Designation & Notification Obligations)",
+      "source_url": "https://www.pdpc.gov.sg/data-protection-obligations",
+      "checked_on": "2026-12-04"
+    },
+    {
+      "rule_id": "SG-IRAS-GST-PRICE-DISPLAY",
+      "country": "sg",
+      "title": "IRAS — Displaying and Quoting Prices (Mandatory GST-inclusive display on public websites)",
+      "source_url": "https://www.iras.gov.sg/taxes/goods-services-tax-(gst)/basics-of-gst/invoicing-price-display-and-record-keeping/displaying-and-quoting-prices",
+      "checked_on": "2026-12-04"
+    },
+    {
+      "rule_id": "SG-PDPA-26D-BREACH-72H",
+      "country": "sg",
+      "title": "PDPC — Report Your Organisation's Data Breach (3 Calendar Days / 72h & >= 500 individuals)",
+      "source_url": "https://www.pdpc.gov.sg/organisations/e-services/report-your-organisations-data-breach",
+      "checked_on": "2026-12-04"
     }
   ]
 }
