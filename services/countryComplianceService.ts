@@ -6,9 +6,10 @@
 
 import dePackData from '../packs/de/rules.json';
 import nlPackData from '../packs/nl/rules.json';
+import sgPackData from '../packs/sg/rules.json';
 import usPackData from '../packs/us/rules.json';
 
-export type SupportedCountry = 'us' | 'de' | 'nl';
+export type SupportedCountry = 'us' | 'de' | 'nl' | 'sg';
 
 export interface CountryRule {
   id: string;
@@ -30,6 +31,7 @@ export interface WebsiteGovernanceInput {
   isCommercialDigitalService?: boolean;
   isLegalEntity?: boolean;
   sellsOnlineServices?: boolean;
+  displaysGstInclusivePrices?: boolean;
   hasPrivacyPolicyLink?: boolean;
   hasNoticeAtCollection?: boolean;
   sellsOrSharesPersonalInfo?: boolean;
@@ -78,7 +80,7 @@ export interface CountryComplianceReport {
 
 export class UnsupportedCountryError extends Error {
   constructor(country: string) {
-    super(`Unsupported country pack "${country}". Supported countries: us, de, nl.`);
+    super(`Unsupported country pack "${country}". Supported countries: us, de, nl, sg.`);
     this.name = 'UnsupportedCountryError';
   }
 }
@@ -94,6 +96,7 @@ const COUNTRY_PACKS: Record<SupportedCountry, CountryPack> = {
   us: usPackData as CountryPack,
   de: dePackData as CountryPack,
   nl: nlPackData as CountryPack,
+  sg: sgPackData as CountryPack,
 };
 
 /**
@@ -282,6 +285,59 @@ function evaluateNlPack(pack: CountryPack, input: WebsiteGovernanceInput): RuleC
   ];
 }
 
+function evaluateSgPack(pack: CountryPack, input: WebsiteGovernanceInput): RuleCheckFinding[] {
+  const accountabilityRule = getRule(pack, 'SG-PDPA-ACCOUNTABILITY-DPO');
+  const gstRule = getRule(pack, 'SG-IRAS-GST-PRICE-DISPLAY');
+  const breachRule = getRule(pack, 'SG-PDPA-26D-BREACH-72H');
+
+  const missingPdpa: string[] = [];
+  if (Boolean(accountabilityRule.values.require_designated_dpo) && !input.dataProtection?.hasDesignatedDpo) {
+    missingPdpa.push('hasDesignatedDpo');
+  }
+  if (Boolean(accountabilityRule.values.require_privacy_policy_link) && !input.hasPrivacyPolicyLink) {
+    missingPdpa.push('hasPrivacyPolicyLink');
+  }
+  if (Boolean(accountabilityRule.values.require_notice_at_collection) && !input.hasNoticeAtCollection) {
+    missingPdpa.push('hasNoticeAtCollection');
+  }
+
+  const sellsOnline = Boolean(input.sellsOnlineServices);
+  const requireInclusive = Boolean(gstRule.values.require_gst_inclusive_display);
+  const gstOk = !sellsOnline || !requireInclusive || Boolean(input.displaysGstInclusivePrices);
+
+  const maxHours = Number(breachRule.values.max_notification_hours ?? 72);
+  const notifyHours = input.dataProtection?.dataBreachNotifyHours;
+  const breachOk = notifyHours !== undefined && notifyHours > 0 && notifyHours <= maxHours;
+
+  return [
+    {
+      ruleId: accountabilityRule.id,
+      passed: missingPdpa.length === 0,
+      summary:
+        missingPdpa.length === 0
+          ? 'SG PDPA Accountability (DPO) and Notification disclosures satisfied.'
+          : `Missing SG PDPA obligations: ${missingPdpa.join(', ')}.`,
+      sourceUrl: accountabilityRule.source_url,
+    },
+    {
+      ruleId: gstRule.id,
+      passed: gstOk,
+      summary: gstOk
+        ? 'IRAS GST-inclusive website price display requirement satisfied.'
+        : 'Website selling online in SG must display GST-inclusive prices (e.g. $109 w/GST).',
+      sourceUrl: gstRule.source_url,
+    },
+    {
+      ruleId: breachRule.id,
+      passed: breachOk,
+      summary: breachOk
+        ? `PDPC 3-day breach notification SLA (${notifyHours}h) <= ${maxHours}h.`
+        : `Missing or exceeded PDPC breach SLA (must be <= ${maxHours}h, got ${notifyHours ?? 'unset'}).`,
+      sourceUrl: breachRule.source_url,
+    },
+  ];
+}
+
 /**
  * Evaluates a website governance profile against the selected country's statutory pack.
  */
@@ -309,6 +365,8 @@ export function evaluateCountryCompliance(
     findings = evaluateDePack(pack, input);
   } else if (pack.country === 'nl') {
     findings = evaluateNlPack(pack, input);
+  } else if (pack.country === 'sg') {
+    findings = evaluateSgPack(pack, input);
   } else {
     findings = evaluateUsPack(pack, input);
   }

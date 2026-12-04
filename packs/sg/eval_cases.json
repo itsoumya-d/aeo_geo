@@ -1,0 +1,150 @@
+[
+  {
+    "case_id": "sg-fail-01-missing-dpo",
+    "input": {
+      "domain": "portal.example.sg",
+      "hasPrivacyPolicyLink": true,
+      "hasNoticeAtCollection": true,
+      "sellsOnlineServices": false,
+      "dataProtection": { "hasDesignatedDpo": false, "dataBreachNotifyHours": 48 }
+    },
+    "expected_compliant": false,
+    "expected_failed_rule_ids": ["SG-PDPA-ACCOUNTABILITY-DPO"]
+  },
+  {
+    "case_id": "sg-fail-02-missing-privacy-link",
+    "input": {
+      "domain": "portal2.example.sg",
+      "hasPrivacyPolicyLink": false,
+      "hasNoticeAtCollection": true,
+      "sellsOnlineServices": false,
+      "dataProtection": { "hasDesignatedDpo": true, "dataBreachNotifyHours": 48 }
+    },
+    "expected_compliant": false,
+    "expected_failed_rule_ids": ["SG-PDPA-ACCOUNTABILITY-DPO"]
+  },
+  {
+    "case_id": "sg-fail-03-missing-notice-at-collection",
+    "input": {
+      "domain": "signup.example.sg",
+      "hasPrivacyPolicyLink": true,
+      "hasNoticeAtCollection": false,
+      "sellsOnlineServices": false,
+      "dataProtection": { "hasDesignatedDpo": true, "dataBreachNotifyHours": 24 }
+    },
+    "expected_compliant": false,
+    "expected_failed_rule_ids": ["SG-PDPA-ACCOUNTABILITY-DPO"]
+  },
+  {
+    "case_id": "sg-fail-04-gst-exclusive-website-price",
+    "input": {
+      "domain": "shop.example.sg",
+      "hasPrivacyPolicyLink": true,
+      "hasNoticeAtCollection": true,
+      "sellsOnlineServices": true,
+      "displaysGstInclusivePrices": false,
+      "dataProtection": { "hasDesignatedDpo": true, "dataBreachNotifyHours": 72 }
+    },
+    "expected_compliant": false,
+    "expected_failed_rule_ids": ["SG-IRAS-GST-PRICE-DISPLAY"]
+  },
+  {
+    "case_id": "sg-fail-05-breach-sla-exceeds-3-days",
+    "input": {
+      "domain": "cloud.example.sg",
+      "hasPrivacyPolicyLink": true,
+      "hasNoticeAtCollection": true,
+      "sellsOnlineServices": false,
+      "dataProtection": { "hasDesignatedDpo": true, "dataBreachNotifyHours": 96 }
+    },
+    "expected_compliant": false,
+    "expected_failed_rule_ids": ["SG-PDPA-26D-BREACH-72H"]
+  },
+  {
+    "case_id": "sg-fail-06-breach-sla-missing",
+    "input": {
+      "domain": "cloud2.example.sg",
+      "hasPrivacyPolicyLink": true,
+      "hasNoticeAtCollection": true,
+      "sellsOnlineServices": false,
+      "dataProtection": { "hasDesignatedDpo": true }
+    },
+    "expected_compliant": false,
+    "expected_failed_rule_ids": ["SG-PDPA-26D-BREACH-72H"]
+  },
+  {
+    "case_id": "sg-pass-01-commerce-inclusive-gst-and-72h",
+    "input": {
+      "domain": "store.example.sg",
+      "hasPrivacyPolicyLink": true,
+      "hasNoticeAtCollection": true,
+      "sellsOnlineServices": true,
+      "displaysGstInclusivePrices": true,
+      "dataProtection": { "hasDesignatedDpo": true, "dataBreachNotifyHours": 72 }
+    },
+    "expected_compliant": true,
+    "expected_failed_rule_ids": []
+  },
+  {
+    "case_id": "sg-pass-02-saas-24h-sla",
+    "input": {
+      "domain": "saas.example.sg",
+      "hasPrivacyPolicyLink": true,
+      "hasNoticeAtCollection": true,
+      "sellsOnlineServices": true,
+      "displaysGstInclusivePrices": true,
+      "dataProtection": { "hasDesignatedDpo": true, "dataBreachNotifyHours": 24 }
+    },
+    "expected_compliant": true,
+    "expected_failed_rule_ids": []
+  },
+  {
+    "case_id": "sg-pass-03-informational-site-exempt-from-gst-display",
+    "input": {
+      "domain": "docs.example.sg",
+      "hasPrivacyPolicyLink": true,
+      "hasNoticeAtCollection": true,
+      "sellsOnlineServices": false,
+      "dataProtection": { "hasDesignatedDpo": true, "dataBreachNotifyHours": 48 }
+    },
+    "expected_compliant": true,
+    "expected_failed_rule_ids": []
+  },
+  {
+    "case_id": "sg-pass-04-exact-72h-boundary",
+    "input": {
+      "domain": "api.example.sg",
+      "hasPrivacyPolicyLink": true,
+      "hasNoticeAtCollection": true,
+      "sellsOnlineServices": false,
+      "dataProtection": { "hasDesignatedDpo": true, "dataBreachNotifyHours": 72 }
+    },
+    "expected_compliant": true,
+    "expected_failed_rule_ids": []
+  },
+  {
+    "case_id": "sg-pass-05-checkout-gst-inclusive",
+    "input": {
+      "domain": "pay.example.sg",
+      "hasPrivacyPolicyLink": true,
+      "hasNoticeAtCollection": true,
+      "sellsOnlineServices": true,
+      "displaysGstInclusivePrices": true,
+      "dataProtection": { "hasDesignatedDpo": true, "dataBreachNotifyHours": 12 }
+    },
+    "expected_compliant": true,
+    "expected_failed_rule_ids": []
+  },
+  {
+    "case_id": "sg-pass-06-corporate-portal",
+    "input": {
+      "domain": "corp.example.sg",
+      "hasPrivacyPolicyLink": true,
+      "hasNoticeAtCollection": true,
+      "sellsOnlineServices": false,
+      "dataProtection": { "hasDesignatedDpo": true, "dataBreachNotifyHours": 36 }
+    },
+    "expected_compliant": true,
+    "expected_failed_rule_ids": []
+  }
+]

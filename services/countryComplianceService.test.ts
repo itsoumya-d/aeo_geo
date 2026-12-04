@@ -1,9 +1,11 @@
 import { describe, expect, it } from 'vitest';
+import sgEvalCases from '../packs/sg/eval_cases.json';
 import {
   evaluateCountryCompliance,
   InvalidComplianceInputError,
   loadCountryPack,
   UnsupportedCountryError,
+  type WebsiteGovernanceInput,
 } from './countryComplianceService';
 
 describe('Country Compliance Pack Engine (US baseline + DE Germany)', () => {
@@ -266,5 +268,85 @@ describe('Country Compliance Pack Engine (US baseline + DE Germany)', () => {
         'nl',
       ),
     ).toThrowError(InvalidComplianceInputError);
+  });
+
+  it('SG-PDPA-ACCOUNTABILITY-DPO: enforces DPO designation, privacy policy link, and notification at collection (https://www.pdpc.gov.sg/data-protection-obligations)', () => {
+    const src = 'https://www.pdpc.gov.sg/data-protection-obligations';
+    const missing = evaluateCountryCompliance(
+      {
+        domain: 'app.example.sg',
+        hasPrivacyPolicyLink: true,
+        hasNoticeAtCollection: false,
+        sellsOnlineServices: false,
+        dataProtection: { hasDesignatedDpo: false, dataBreachNotifyHours: 48 },
+      },
+      'sg',
+    );
+    expect(missing.compliant).toBe(false);
+    const finding = missing.findings.find((f) => f.ruleId === 'SG-PDPA-ACCOUNTABILITY-DPO');
+    expect(finding?.passed).toBe(false);
+    expect(finding?.sourceUrl).toBe(src);
+  });
+
+  it('SG-IRAS-GST-PRICE-DISPLAY: rejects GST-exclusive price displays ($100 + 9% GST) and approves GST-inclusive ($109 w/GST) on SG storefronts (https://www.iras.gov.sg/taxes/goods-services-tax-(gst)/basics-of-gst/invoicing-price-display-and-record-keeping/displaying-and-quoting-prices)', () => {
+    const src =
+      'https://www.iras.gov.sg/taxes/goods-services-tax-(gst)/basics-of-gst/invoicing-price-display-and-record-keeping/displaying-and-quoting-prices';
+    const exclusive = evaluateCountryCompliance(
+      {
+        domain: 'shop.example.sg',
+        hasPrivacyPolicyLink: true,
+        hasNoticeAtCollection: true,
+        sellsOnlineServices: true,
+        displaysGstInclusivePrices: false,
+        dataProtection: { hasDesignatedDpo: true, dataBreachNotifyHours: 48 },
+      },
+      'sg',
+    );
+    expect(exclusive.compliant).toBe(false);
+    const gstFail = exclusive.findings.find((f) => f.ruleId === 'SG-IRAS-GST-PRICE-DISPLAY');
+    expect(gstFail?.passed).toBe(false);
+    expect(gstFail?.sourceUrl).toBe(src);
+
+    const inclusive = evaluateCountryCompliance(
+      {
+        domain: 'shop.example.sg',
+        hasPrivacyPolicyLink: true,
+        hasNoticeAtCollection: true,
+        sellsOnlineServices: true,
+        displaysGstInclusivePrices: true,
+        dataProtection: { hasDesignatedDpo: true, dataBreachNotifyHours: 48 },
+      },
+      'sg',
+    );
+    expect(inclusive.compliant).toBe(true);
+    expect(inclusive.passedCount).toBe(3);
+  });
+
+  it('SG-PDPA-26D-BREACH-72H: enforces PDPC 3-calendar-day (72h) notification SLA (https://www.pdpc.gov.sg/organisations/e-services/report-your-organisations-data-breach)', () => {
+    const src = 'https://www.pdpc.gov.sg/organisations/e-services/report-your-organisations-data-breach';
+    const late = evaluateCountryCompliance(
+      {
+        domain: 'cloud.example.sg',
+        hasPrivacyPolicyLink: true,
+        hasNoticeAtCollection: true,
+        sellsOnlineServices: false,
+        dataProtection: { hasDesignatedDpo: true, dataBreachNotifyHours: 96 },
+      },
+      'sg',
+    );
+    expect(late.compliant).toBe(false);
+    const slaFinding = late.findings.find((f) => f.ruleId === 'SG-PDPA-26D-BREACH-72H');
+    expect(slaFinding?.passed).toBe(false);
+    expect(slaFinding?.sourceUrl).toBe(src);
+  });
+
+  it('evaluates all 12 judged SG compliance cases in packs/sg/eval_cases.json with 100% expected precision', () => {
+    expect(sgEvalCases).toHaveLength(12);
+    for (const c of sgEvalCases) {
+      const report = evaluateCountryCompliance(c.input as WebsiteGovernanceInput, 'sg');
+      expect(report.compliant, c.case_id).toBe(c.expected_compliant);
+      const failedIds = report.findings.filter((f) => !f.passed).map((f) => f.ruleId);
+      expect(failedIds, c.case_id).toEqual(c.expected_failed_rule_ids);
+    }
   });
 });
