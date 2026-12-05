@@ -1,0 +1,48 @@
+{
+  "country": "gb",
+  "name": "United Kingdom",
+  "rules_as_of": "2026-12-05",
+  "rules": [
+    {
+      "id": "GB-COMPANIES-DISCLOSURE",
+      "decides": "Whether a UK limited company website displays its registered name (including Limited/Ltd), registered number, registered office address, and part of the UK where registered",
+      "values": {
+        "applies_to_commercial_digital_service": true,
+        "required_fields": [
+          "legal_name",
+          "register_number",
+          "street_address",
+          "registration_jurisdiction"
+        ],
+        "valid_jurisdictions": [
+          "England and Wales",
+          "Scotland",
+          "Northern Ireland"
+        ]
+      },
+      "source_url": "https://www.gov.uk/running-a-limited-company/signs-stationery-and-promotional-material",
+      "checked_on": "2026-12-05"
+    },
+    {
+      "id": "GB-PECR-REG6-COOKIES",
+      "decides": "Whether non-essential tracking cookies require clear information and prior active user consent under Regulation 6 PECR, exempting only strictly necessary functional cookies",
+      "values": {
+        "require_prior_consent_for_non_essential": true,
+        "exempt_categories": [
+          "strictly_necessary"
+        ]
+      },
+      "source_url": "https://ico.org.uk/for-organisations/direct-marketing-and-privacy-and-electronic-communications/guide-to-pecr/cookies-and-similar-technologies/",
+      "checked_on": "2026-12-05"
+    },
+    {
+      "id": "GB-GDPR-33-BREACH-72H",
+      "decides": "Whether the organisation's incident response SLA notifies the ICO within 72 hours after becoming aware of a reportable personal data breach under UK GDPR / DPA 2018",
+      "values": {
+        "max_notification_hours": 72
+      },
+      "source_url": "https://ico.org.uk/for-organisations/advice-for-small-organisations/personal-data-breaches/72-hours-how-to-respond-to-a-personal-data-breach/",
+      "checked_on": "2026-12-05"
+    }
+  ]
+}

@@ -139,7 +139,7 @@ A successful static build does not verify authentication, provider access, crawl
 
 ## Country Compliance Packs
 
-Jurisdiction-specific digital compliance rules are stored as data under `packs/<country>/rules.json` and locked to their official statutory/regulator URLs in [`sources.lock.json`](./sources.lock.json) (`rules as of 2026-12-04`). The country is always explicitly selected via `country` (`"us"` default; unknown codes throw `UnsupportedCountryError`).
+Jurisdiction-specific digital compliance rules are stored as data under `packs/<country>/rules.json` and locked to their official statutory/regulator URLs in [`sources.lock.json`](./sources.lock.json) (`rules as of 2026-12-05`). The country is always explicitly selected via `country` (`"us"` default; unknown codes throw `UnsupportedCountryError`).
 
 Not legal or tax advice - check the official source.
 
@@ -149,6 +149,7 @@ Not legal or tax advice - check the official source.
 | Germany | `de` | [`packs/de/rules.json`](./packs/de/rules.json) | Federal Ministry of Justice (`gesetze-im-internet.de`: DDG § 5, TDDDG § 25, BDSG § 38) | 2026-12-01 |
 | Netherlands | `nl` | [`packs/nl/rules.json`](./packs/nl/rules.json) | Ondernemersplein / RVO (`3:15d BW` / KvK / btw-id) & Autoriteit Persoonsgegevens (Cookies Art. 11.7a Tw, Datalek 72h SLA) | 2026-12-02 |
 | Singapore | `sg` | [`packs/sg/rules.json`](./packs/sg/rules.json) | PDPC (Accountability/DPO & 3-Day Breach Notification) & IRAS (GST-inclusive website pricing) | 2026-12-04 |
+| United Kingdom | `gb` | [`packs/gb/rules.json`](./packs/gb/rules.json) | GOV.UK (Limited Company Website Disclosures) & ICO (PECR Reg 6 Cookies, UK GDPR 72h Breach Reporting) | 2026-12-05 |
 
 ### Evaluate Website Governance by Country
 
@@ -190,6 +191,7 @@ console.log(`DE Compliance: ${report.compliant} (${report.passedCount}/${report.
 - Dutch 14-day consumer cooling-off period (*wettelijke bedenktijd*), pricing rules, and online platform seller verification duties (ACM / EU DSA).
 - Singapore ACRA business registration / UEN corporate website display exceptions and F&B service-charge GST-exclusive price exceptions (IRAS).
 - Singapore PDPA DNC Registry marketing consent checks and sector-specific MAS Technology Risk Management (TRM) obligations.
+- UK **Online Safety Act 2023** Ofcom illegal content/children risk-assessment duties, **DMCC Act 2024** subscription contract reminders, and ICO **International Data Transfer Agreement (IDTA)** schedules.
 
 ## Testing and verification
 
