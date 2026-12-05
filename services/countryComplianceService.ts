@@ -5,11 +5,12 @@
  */
 
 import dePackData from '../packs/de/rules.json';
+import gbPackData from '../packs/gb/rules.json';
 import nlPackData from '../packs/nl/rules.json';
 import sgPackData from '../packs/sg/rules.json';
 import usPackData from '../packs/us/rules.json';
 
-export type SupportedCountry = 'us' | 'de' | 'nl' | 'sg';
+export type SupportedCountry = 'us' | 'de' | 'nl' | 'sg' | 'gb';
 
 export interface CountryRule {
   id: string;
@@ -46,6 +47,7 @@ export interface WebsiteGovernanceInput {
     authorizedRepresentative?: string;
     registerNumber?: string;
     vatId?: string;
+    registrationJurisdiction?: string;
   };
   cookies?: {
     usesNonEssentialTracking?: boolean;
@@ -80,7 +82,7 @@ export interface CountryComplianceReport {
 
 export class UnsupportedCountryError extends Error {
   constructor(country: string) {
-    super(`Unsupported country pack "${country}". Supported countries: us, de, nl, sg.`);
+    super(`Unsupported country pack "${country}". Supported countries: us, de, nl, sg, gb.`);
     this.name = 'UnsupportedCountryError';
   }
 }
@@ -97,6 +99,7 @@ const COUNTRY_PACKS: Record<SupportedCountry, CountryPack> = {
   de: dePackData as CountryPack,
   nl: nlPackData as CountryPack,
   sg: sgPackData as CountryPack,
+  gb: gbPackData as CountryPack,
 };
 
 /**
@@ -338,6 +341,62 @@ function evaluateSgPack(pack: CountryPack, input: WebsiteGovernanceInput): RuleC
   ];
 }
 
+function evaluateGbPack(pack: CountryPack, input: WebsiteGovernanceInput): RuleCheckFinding[] {
+  const disclosureRule = getRule(pack, 'GB-COMPANIES-DISCLOSURE');
+  const cookieRule = getRule(pack, 'GB-PECR-REG6-COOKIES');
+  const breachRule = getRule(pack, 'GB-GDPR-33-BREACH-72H');
+
+  const isCommercial = input.isCommercialDigitalService !== false;
+  const imp = input.impressum ?? {};
+  const missingDisclosure: string[] = [];
+  if (isCommercial && Boolean(disclosureRule.values.applies_to_commercial_digital_service)) {
+    if (!imp.legalName?.trim()) missingDisclosure.push('legalName');
+    if (!imp.registerNumber?.trim()) missingDisclosure.push('registerNumber');
+    if (!imp.streetAddress?.trim()) missingDisclosure.push('streetAddress');
+    const validJurs = (disclosureRule.values.valid_jurisdictions as string[] | undefined) ?? [];
+    if (!imp.registrationJurisdiction?.trim() || (validJurs.length > 0 && !validJurs.includes(imp.registrationJurisdiction.trim()))) {
+      missingDisclosure.push('registrationJurisdiction');
+    }
+  }
+
+  const usesNonEssential = Boolean(input.cookies?.usesNonEssentialTracking);
+  const hasPriorConsent = Boolean(input.cookies?.hasPriorGdprConsent);
+  const requirePriorConsent = Boolean(cookieRule.values.require_prior_consent_for_non_essential);
+  const consentOk = !requirePriorConsent || !usesNonEssential || hasPriorConsent;
+
+  const maxHours = Number(breachRule.values.max_notification_hours ?? 72);
+  const notifyHours = input.dataProtection?.dataBreachNotifyHours;
+  const slaOk = notifyHours !== undefined && notifyHours > 0 && notifyHours <= maxHours;
+
+  return [
+    {
+      ruleId: disclosureRule.id,
+      passed: missingDisclosure.length === 0,
+      summary:
+        missingDisclosure.length === 0
+          ? 'UK limited company website disclosures (GOV.UK) satisfied.'
+          : `Missing UK website company disclosures: ${missingDisclosure.join(', ')}.`,
+      sourceUrl: disclosureRule.source_url,
+    },
+    {
+      ruleId: cookieRule.id,
+      passed: consentOk,
+      summary: consentOk
+        ? 'UK PECR Regulation 6 cookie consent satisfied.'
+        : 'Non-essential cookies active without prior active user consent (PECR Regulation 6).',
+      sourceUrl: cookieRule.source_url,
+    },
+    {
+      ruleId: breachRule.id,
+      passed: slaOk,
+      summary: slaOk
+        ? `ICO personal data breach notification SLA (${notifyHours}h) <= ${maxHours}h.`
+        : `Missing or exceeded ICO breach notification SLA (must be <= ${maxHours}h, got ${notifyHours ?? 'unset'}).`,
+      sourceUrl: breachRule.source_url,
+    },
+  ];
+}
+
 /**
  * Evaluates a website governance profile against the selected country's statutory pack.
  */
@@ -367,6 +426,8 @@ export function evaluateCountryCompliance(
     findings = evaluateNlPack(pack, input);
   } else if (pack.country === 'sg') {
     findings = evaluateSgPack(pack, input);
+  } else if (pack.country === 'gb') {
+    findings = evaluateGbPack(pack, input);
   } else {
     findings = evaluateUsPack(pack, input);
   }

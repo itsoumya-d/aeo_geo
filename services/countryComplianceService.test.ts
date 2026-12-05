@@ -349,4 +349,93 @@ describe('Country Compliance Pack Engine (US baseline + DE Germany)', () => {
       expect(failedIds, c.case_id).toEqual(c.expected_failed_rule_ids);
     }
   });
+
+  it('GB-COMPANIES-DISCLOSURE: validates UK limited company website disclosures (https://www.gov.uk/running-a-limited-company/signs-stationery-and-promotional-material)', () => {
+    const src = 'https://www.gov.uk/running-a-limited-company/signs-stationery-and-promotional-material';
+    const incomplete = evaluateCountryCompliance(
+      {
+        domain: 'example.co.uk',
+        isCommercialDigitalService: true,
+        isLegalEntity: true,
+        impressum: { legalName: 'Example Ltd' },
+        cookies: { usesNonEssentialTracking: false },
+        dataProtection: { dataBreachNotifyHours: 48 },
+      },
+      'gb',
+    );
+    expect(incomplete.compliant).toBe(false);
+    const failFinding = incomplete.findings.find((f) => f.ruleId === 'GB-COMPANIES-DISCLOSURE');
+    expect(failFinding?.passed).toBe(false);
+    expect(failFinding?.sourceUrl).toBe(src);
+
+    const complete = evaluateCountryCompliance(
+      {
+        domain: 'example.co.uk',
+        isCommercialDigitalService: true,
+        isLegalEntity: true,
+        impressum: {
+          legalName: 'Example Ltd',
+          registerNumber: '12345678',
+          streetAddress: '10 Downing Street, London, SW1A 2AA',
+          registrationJurisdiction: 'England and Wales',
+        },
+        cookies: { usesNonEssentialTracking: false },
+        dataProtection: { dataBreachNotifyHours: 48 },
+      },
+      'gb',
+    );
+    expect(complete.compliant).toBe(true);
+    expect(complete.passedCount).toBe(3);
+  });
+
+  it('GB-PECR-REG6-COOKIES: enforces PECR prior active consent for non-essential cookies (https://ico.org.uk/for-organisations/direct-marketing-and-privacy-and-electronic-communications/guide-to-pecr/cookies-and-similar-technologies/)', () => {
+    const src =
+      'https://ico.org.uk/for-organisations/direct-marketing-and-privacy-and-electronic-communications/guide-to-pecr/cookies-and-similar-technologies/';
+    const unconsented = evaluateCountryCompliance(
+      {
+        domain: 'shop.co.uk',
+        impressum: {
+          legalName: 'Shop UK Ltd',
+          registerNumber: '87654321',
+          streetAddress: '1 Baker Street, London',
+          registrationJurisdiction: 'England and Wales',
+        },
+        cookies: { usesNonEssentialTracking: true, hasPriorGdprConsent: false },
+        dataProtection: { dataBreachNotifyHours: 24 },
+      },
+      'gb',
+    );
+    expect(unconsented.compliant).toBe(false);
+    const cookieFinding = unconsented.findings.find((f) => f.ruleId === 'GB-PECR-REG6-COOKIES');
+    expect(cookieFinding?.passed).toBe(false);
+    expect(cookieFinding?.sourceUrl).toBe(src);
+  });
+
+  it('GB-GDPR-33-BREACH-72H: enforces 72-hour ICO personal data breach SLA boundary (https://ico.org.uk/for-organisations/advice-for-small-organisations/personal-data-breaches/72-hours-how-to-respond-to-a-personal-data-breach/)', () => {
+    const src =
+      'https://ico.org.uk/for-organisations/advice-for-small-organisations/personal-data-breaches/72-hours-how-to-respond-to-a-personal-data-breach/';
+    const base: WebsiteGovernanceInput = {
+      domain: 'portal.co.uk',
+      impressum: {
+        legalName: 'Portal Scotland Ltd',
+        registerNumber: 'SC123456',
+        streetAddress: '1 Princes Street, Edinburgh',
+        registrationJurisdiction: 'Scotland',
+      },
+      cookies: { usesNonEssentialTracking: false },
+    };
+    expect(evaluateCountryCompliance({ ...base, dataProtection: { dataBreachNotifyHours: 72 } }, 'gb').compliant).toBe(true);
+    const late = evaluateCountryCompliance({ ...base, dataProtection: { dataBreachNotifyHours: 73 } }, 'gb');
+    expect(late.compliant).toBe(false);
+    const breachFinding = late.findings.find((f) => f.ruleId === 'GB-GDPR-33-BREACH-72H');
+    expect(breachFinding?.passed).toBe(false);
+    expect(breachFinding?.sourceUrl).toBe(src);
+  });
+
+  it('normalizes case for GB pack selection while rejecting unknown countries', () => {
+    const pack = loadCountryPack('GB');
+    expect(pack.country).toBe('gb');
+    expect(pack.name).toBe('United Kingdom');
+    expect(() => loadCountryPack('fr')).toThrowError(UnsupportedCountryError);
+  });
 });

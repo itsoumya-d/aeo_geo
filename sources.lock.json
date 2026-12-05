@@ -1,5 +1,5 @@
 {
-  "checked_on": "2026-12-04",
+  "checked_on": "2026-12-05",
   "sources": [
     {
       "rule_id": "US-CCPA-NOTICE-COLLECTION",
@@ -77,6 +77,27 @@
       "title": "PDPC — Report Your Organisation's Data Breach (3 Calendar Days / 72h & >= 500 individuals)",
       "source_url": "https://www.pdpc.gov.sg/organisations/e-services/report-your-organisations-data-breach",
       "checked_on": "2026-12-04"
+    },
+    {
+      "rule_id": "GB-COMPANIES-DISCLOSURE",
+      "country": "gb",
+      "title": "GOV.UK — Running a limited company: signs, stationery and promotional material (website disclosures)",
+      "source_url": "https://www.gov.uk/running-a-limited-company/signs-stationery-and-promotional-material",
+      "checked_on": "2026-12-05"
+    },
+    {
+      "rule_id": "GB-PECR-REG6-COOKIES",
+      "country": "gb",
+      "title": "ICO — Guide to PECR: Cookies and similar technologies (Regulation 6 prior consent)",
+      "source_url": "https://ico.org.uk/for-organisations/direct-marketing-and-privacy-and-electronic-communications/guide-to-pecr/cookies-and-similar-technologies/",
+      "checked_on": "2026-12-05"
+    },
+    {
+      "rule_id": "GB-GDPR-33-BREACH-72H",
+      "country": "gb",
+      "title": "ICO — 72 hours: how to respond to a personal data breach (UK GDPR / DPA 2018)",
+      "source_url": "https://ico.org.uk/for-organisations/advice-for-small-organisations/personal-data-breaches/72-hours-how-to-respond-to-a-personal-data-breach/",
+      "checked_on": "2026-12-05"
     }
   ]
 }
