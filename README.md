@@ -52,6 +52,10 @@ The browser audit path is:
 3. Request Gemini-assisted analysis.
 4. Persist the report and open the results dashboard.
 
+## Cross-Repo RAG Evaluation Bridge
+
+The public crawl and audit contracts in `aeo_geo` integrate directly with [`entity-embed-eval`](https://github.com/itsoumya-d/entity-embed-eval) via `integrations/aeo_geo/adapter.py` ([PR #19](https://github.com/itsoumya-d/entity-embed-eval/pull/19)), running end-to-end with `python3 integrations/aeo_geo/example.py`.
+
 ## Workflow Scheme Migration & Issue Hierarchy Engine
 
 Analyzes and verifies workflow configurations, issue type hierarchies, permission schemes, and state machine transition graphs during platform migrations from on-premise Data Center to Cloud.
