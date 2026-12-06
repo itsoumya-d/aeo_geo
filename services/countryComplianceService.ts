@@ -9,6 +9,7 @@ import gbPackData from '../packs/gb/rules.json';
 import nlPackData from '../packs/nl/rules.json';
 import sgPackData from '../packs/sg/rules.json';
 import usPackData from '../packs/us/rules.json';
+import watchLatestData from '../watch/latest.json';
 
 export type SupportedCountry = 'us' | 'de' | 'nl' | 'sg' | 'gb';
 
@@ -69,6 +70,27 @@ export interface RuleCheckFinding {
   sourceUrl: string;
 }
 
+export interface WatchSourceEntry {
+  country: string;
+  rule_ids: string[];
+  content_sha256: string | null;
+  last_changed_on: string | null;
+  last_checked_on: string;
+  status: string;
+  lines?: string[];
+  error?: string;
+}
+
+export interface WatchLatestState {
+  checked_on: string;
+  sources: Record<string, WatchSourceEntry>;
+}
+
+export interface ComplianceEvaluationOptions {
+  timeZone?: string;
+  watchLatest?: WatchLatestState;
+}
+
 export interface CountryComplianceReport {
   country: SupportedCountry;
   countryName: string;
@@ -78,6 +100,8 @@ export interface CountryComplianceReport {
   findings: RuleCheckFinding[];
   passedCount: number;
   failedCount: number;
+  timeZone: string;
+  staleSourceWarnings: string[];
 }
 
 export class UnsupportedCountryError extends Error {
@@ -397,12 +421,57 @@ function evaluateGbPack(pack: CountryPack, input: WebsiteGovernanceInput): RuleC
   ];
 }
 
+function resolveTimeZone(explicitTimeZone?: string): string {
+  if (explicitTimeZone?.trim()) {
+    return explicitTimeZone.trim();
+  }
+  try {
+    return Intl.DateTimeFormat().resolvedOptions().timeZone || 'UTC';
+  } catch {
+    return 'UTC';
+  }
+}
+
+function findStaleSourceWarnings(pack: CountryPack, watchLatest: WatchLatestState): string[] {
+  const entries = Object.entries(watchLatest?.sources ?? {});
+  if (entries.length === 0) {
+    return [];
+  }
+
+  const warnings: string[] = [];
+  const seen = new Set<string>();
+
+  for (const rule of pack.rules) {
+    const ruleCheckedOn = rule.checked_on || pack.rules_as_of;
+    for (const [sourceUrl, entry] of entries) {
+      const matchesRule =
+        sourceUrl === rule.source_url ||
+        (Array.isArray(entry.rule_ids) && entry.rule_ids.includes(rule.id));
+      if (!matchesRule) {
+        continue;
+      }
+      if (entry.last_changed_on && ruleCheckedOn && entry.last_changed_on > ruleCheckedOn) {
+        const key = `${rule.id}|${sourceUrl}|${entry.last_changed_on}`;
+        if (!seen.has(key)) {
+          seen.add(key);
+          warnings.push(
+            `${rule.id}: official source (${sourceUrl}) changed on ${entry.last_changed_on}, newer than rule checked_on ${ruleCheckedOn}.`,
+          );
+        }
+      }
+    }
+  }
+
+  return warnings;
+}
+
 /**
  * Evaluates a website governance profile against the selected country's statutory pack.
  */
 export function evaluateCountryCompliance(
   input: WebsiteGovernanceInput,
   country: string = 'us',
+  options?: ComplianceEvaluationOptions,
 ): CountryComplianceReport {
   if (!input || typeof input !== 'object' || !input.domain?.trim()) {
     throw new InvalidComplianceInputError('A non-empty domain is required for compliance evaluation.');
@@ -434,6 +503,7 @@ export function evaluateCountryCompliance(
 
   const passedCount = findings.filter((item) => item.passed).length;
   const failedCount = findings.length - passedCount;
+  const watchState = options?.watchLatest ?? (watchLatestData as unknown as WatchLatestState);
 
   return {
     country: pack.country as SupportedCountry,
@@ -444,5 +514,7 @@ export function evaluateCountryCompliance(
     findings,
     passedCount,
     failedCount,
+    timeZone: resolveTimeZone(options?.timeZone),
+    staleSourceWarnings: findStaleSourceWarnings(pack, watchState),
   };
 }
