@@ -239,6 +239,16 @@ The [CI workflow](./.github/workflows/ci.yml) installs dependencies, checks Type
 
 Playwright suites are present, but the main CI workflow does not run them. Their configuration includes a test authentication bypass, so browser test results should not be read as evidence of real authentication, production authorization, or live third-party services.
 
+## How it stays current
+
+Regulatory URLs in [`sources.lock.json`](./sources.lock.json) (`13` official URLs across `us`, `de`, `nl`, `sg`, and `gb`) are monitored daily by [`.github/workflows/watch.yml`](./.github/workflows/watch.yml) using [`scripts/watch.py`](./scripts/watch.py):
+
+- **Daily & manual trigger:** Runs on `schedule` (`15 6 * * *` UTC) and `workflow_dispatch`.
+- **Resilient diffing:** Strips HTML chrome, normalizes whitespace, hashes visible lines with SHA-256 into [`watch/latest.json`](./watch/latest.json), and writes a dated snapshot under `watch/<country>/<YYYY-MM-DD>.json` only when content actually changes. Network timeouts or upstream HTTP errors are isolated per URL, recorded with `status: "error"` while preserving the prior hash, and the command always exits `0` (`12/13` live sources baseline-checked on `2026-12-06`; `1` timeout isolated cleanly without aborting).
+- **Human-in-the-loop updates:** The workflow commits snapshot updates and opens a review issue (`Source changed: ...`) when `watch/` diffs exist — it never rewrites `packs/*/rules.json` automatically.
+- **Runtime staleness signal & limit:** `evaluateCountryCompliance(input, country, { timeZone })` reads the configured or host timezone and populates `staleSourceWarnings` whenever any watched official source changed after the pack rule's `checked_on`. Browser builds read checked-in `watch/latest.json` snapshots rather than scraping external regulator sites at runtime.
+- **Offline verification:** Run `python3 -m unittest scripts/test_watch.py` (`4` fixture/failure tests) and `npx vitest run services/watchFreshness.test.ts` (`3` tests covering runtime stale warnings and CLI fixture runs).
+
 ## Work under review
 
 As checked on **10 October 2026**, these changes are open pull requests and are **not part of main**:
