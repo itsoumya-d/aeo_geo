@@ -56,6 +56,32 @@ The browser audit path is:
 
 The public crawl and audit contracts in `aeo_geo` integrate directly with [`entity-embed-eval`](https://github.com/itsoumya-d/entity-embed-eval) via `integrations/aeo_geo/adapter.py` ([PR #19](https://github.com/itsoumya-d/entity-embed-eval/pull/19)), running end-to-end with `python3 integrations/aeo_geo/example.py`.
 
+## Report Rendering Targets (React + Flutter)
+
+One core report model (`CountryComplianceReport` from `services/countryComplianceService.ts`), one renderer interface per UI framework under `targets/` — add a framework by implementing `ComplianceReportRenderer` beside the existing targets, never by touching the model or the other targets:
+
+| Capability | React (`targets/react-report-renderer.ts`) | Flutter (`targets/flutter-report-renderer.ts`) |
+|---|---|---|
+| Title + domain | ✓ | ✓ |
+| Findings list | ✓ | ✓ |
+| Passed/failed summary | ✓ | ✓ |
+| External source links | ✓ (`<a href>`) | — (plain text) |
+| Interactive charts | — | — |
+
+```typescript
+import { getReportRenderer } from './targets/index';
+
+const dart = getReportRenderer('flutter').render(report); // Dart StatelessWidget source
+const jsx = getReportRenderer('react').render(report);     // JSX snippet for the web app
+```
+
+Measured conformance (`npx vitest run services/report-renderer-conformance.test.ts`): 5/5 tests passing in 885ms — the same fixture report through both targets, capability flags asserted against actual output, malformed reports rejected identically, unknown renderer ids listing the available targets.
+
+### Limits
+- Both targets emit static strings (JSX snippet / Dart source); interactive charts and animations are declared unsupported in every target's capability table.
+- Generated Dart is not compiled here (no Flutter SDK in CI) — the Flutter target is verified by conformance tests on its output text, not by `flutter analyze`.
+- Source URLs are escaped per target language (HTML entities for React, backslash escapes for Dart strings) so report text cannot break out of either output.
+
 ## Workflow Scheme Migration & Issue Hierarchy Engine
 
 Analyzes and verifies workflow configurations, issue type hierarchies, permission schemes, and state machine transition graphs during platform migrations from on-premise Data Center to Cloud.
