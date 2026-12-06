@@ -29,6 +29,8 @@ const FIXTURE: CountryComplianceReport = {
   ],
   passedCount: 1,
   failedCount: 1,
+  timeZone: 'Asia/Singapore',
+  staleSourceWarnings: [],
 };
 
 const TARGETS = [reactReportRenderer, flutterReportRenderer];
