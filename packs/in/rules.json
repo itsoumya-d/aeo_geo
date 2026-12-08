@@ -1,0 +1,38 @@
+{
+  "country": "in",
+  "name": "India",
+  "rules_as_of": "2026-12-07",
+  "rules": [
+    {
+      "id": "IN-DPDP-NOTICE-CONSENT",
+      "decides": "Whether the Data Fiduciary provides an independent plain-language itemised Privacy Notice at collection and contact/DPO details under DPDP Rules 2025 Rule 3",
+      "values": {
+        "require_privacy_policy_link": true,
+        "require_notice_at_collection": true,
+        "require_designated_dpo": true
+      },
+      "source_url": "https://www.meity.gov.in/static/uploads/2025/02/f8a8e97a91091543fe19139cac7514a1.pdf",
+      "checked_on": "2026-12-07"
+    },
+    {
+      "id": "IN-DPDP-72H-BREACH",
+      "decides": "Whether personal data breaches are reported to affected individuals without delay and to the Data Protection Board within 72 hours (with >= 1 year security log retention under DPDP Rules 2025 Rules 6 & 7)",
+      "values": {
+        "max_notification_hours": 72,
+        "min_security_log_retention_days": 365
+      },
+      "source_url": "https://www.meity.gov.in/static/uploads/2025/02/f8a8e97a91091543fe19139cac7514a1.pdf",
+      "checked_on": "2026-12-07"
+    },
+    {
+      "id": "IN-CERTIN-70B-6H-INCIDENT",
+      "decides": "Whether cyber security incidents are mandatorily reported to CERT-In within 6 hours and ICT system logs are retained securely in India for 180 days under Sec 70B Directions",
+      "values": {
+        "max_incident_notify_hours": 6,
+        "min_ict_log_retention_days": 180
+      },
+      "source_url": "https://www.cert-in.org.in/PDF/CERT-In_Directions_70B_28.04.2022.pdf",
+      "checked_on": "2026-12-07"
+    }
+  ]
+}

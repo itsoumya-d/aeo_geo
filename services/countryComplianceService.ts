@@ -6,12 +6,13 @@
 
 import dePackData from '../packs/de/rules.json';
 import gbPackData from '../packs/gb/rules.json';
+import inPackData from '../packs/in/rules.json';
 import nlPackData from '../packs/nl/rules.json';
 import sgPackData from '../packs/sg/rules.json';
 import usPackData from '../packs/us/rules.json';
 import watchLatestData from '../watch/latest.json';
 
-export type SupportedCountry = 'us' | 'de' | 'nl' | 'sg' | 'gb';
+export type SupportedCountry = 'us' | 'de' | 'nl' | 'sg' | 'gb' | 'in';
 
 export interface CountryRule {
   id: string;
@@ -60,6 +61,8 @@ export interface WebsiteGovernanceInput {
     commercialTransferOrMarketResearch?: boolean;
     hasDesignatedDpo?: boolean;
     dataBreachNotifyHours?: number;
+    cyberIncidentNotifyHours?: number;
+    ictLogRetentionDays?: number;
   };
 }
 
@@ -106,7 +109,7 @@ export interface CountryComplianceReport {
 
 export class UnsupportedCountryError extends Error {
   constructor(country: string) {
-    super(`Unsupported country pack "${country}". Supported countries: us, de, nl, sg, gb.`);
+    super(`Unsupported country pack "${country}". Supported countries: us, de, nl, sg, gb, in.`);
     this.name = 'UnsupportedCountryError';
   }
 }
@@ -124,6 +127,7 @@ const COUNTRY_PACKS: Record<SupportedCountry, CountryPack> = {
   nl: nlPackData as CountryPack,
   sg: sgPackData as CountryPack,
   gb: gbPackData as CountryPack,
+  in: inPackData as CountryPack,
 };
 
 /**
@@ -421,6 +425,66 @@ function evaluateGbPack(pack: CountryPack, input: WebsiteGovernanceInput): RuleC
   ];
 }
 
+function evaluateInPack(pack: CountryPack, input: WebsiteGovernanceInput): RuleCheckFinding[] {
+  const noticeRule = getRule(pack, 'IN-DPDP-NOTICE-CONSENT');
+  const breachRule = getRule(pack, 'IN-DPDP-72H-BREACH');
+  const certInRule = getRule(pack, 'IN-CERTIN-70B-6H-INCIDENT');
+
+  const missingNotice: string[] = [];
+  if (Boolean(noticeRule.values.require_privacy_policy_link) && !input.hasPrivacyPolicyLink) {
+    missingNotice.push('privacy policy link');
+  }
+  if (Boolean(noticeRule.values.require_notice_at_collection) && !input.hasNoticeAtCollection) {
+    missingNotice.push('itemised notice at collection');
+  }
+  if (Boolean(noticeRule.values.require_designated_dpo) && !input.dataProtection?.hasDesignatedDpo) {
+    missingNotice.push('designated DPO/contact point');
+  }
+
+  const maxDpdpHours = Number(breachRule.values.max_notification_hours ?? 72);
+  const dpdpHours = input.dataProtection?.dataBreachNotifyHours;
+  const dpdpBreachOk = dpdpHours !== undefined && dpdpHours > 0 && dpdpHours <= maxDpdpHours;
+
+  const maxCertInHours = Number(certInRule.values.max_incident_notify_hours ?? 6);
+  const minLogDays = Number(certInRule.values.min_ict_log_retention_days ?? 180);
+  const certInHours = input.dataProtection?.cyberIncidentNotifyHours;
+  const logDays = input.dataProtection?.ictLogRetentionDays;
+  const certInOk =
+    certInHours !== undefined &&
+    certInHours > 0 &&
+    certInHours <= maxCertInHours &&
+    logDays !== undefined &&
+    logDays >= minLogDays;
+
+  return [
+    {
+      ruleId: noticeRule.id,
+      passed: missingNotice.length === 0,
+      summary:
+        missingNotice.length === 0
+          ? 'India DPDP Rules 2025 Rule 3 notice and DPO contact disclosures satisfied.'
+          : `Missing DPDP Rules 2025 notice elements: ${missingNotice.join(', ')}.`,
+      sourceUrl: noticeRule.source_url,
+    },
+    {
+      ruleId: breachRule.id,
+      passed: dpdpBreachOk,
+      summary: dpdpBreachOk
+        ? `DPDP Board personal data breach SLA (${dpdpHours}h) <= ${maxDpdpHours}h.`
+        : `Missing or exceeded DPDP 72h breach intimation SLA (got ${dpdpHours ?? 'unset'}h).`,
+      sourceUrl: breachRule.source_url,
+    },
+    {
+      ruleId: certInRule.id,
+      passed: certInOk,
+      summary: certInOk
+        ? `CERT-In Sec 70B cyber incident SLA (${certInHours}h <= ${maxCertInHours}h) and log retention (${logDays}d >= ${minLogDays}d) satisfied.`
+        : `CERT-In Sec 70B requires <= ${maxCertInHours}h notify (got ${certInHours ?? 'unset'}h) and >= ${minLogDays}d ICT logs in India (got ${logDays ?? 'unset'}d).`,
+      sourceUrl: certInRule.source_url,
+    },
+  ];
+}
+
 function resolveTimeZone(explicitTimeZone?: string): string {
   if (explicitTimeZone?.trim()) {
     return explicitTimeZone.trim();
@@ -497,6 +561,8 @@ export function evaluateCountryCompliance(
     findings = evaluateSgPack(pack, input);
   } else if (pack.country === 'gb') {
     findings = evaluateGbPack(pack, input);
+  } else if (pack.country === 'in') {
+    findings = evaluateInPack(pack, input);
   } else {
     findings = evaluateUsPack(pack, input);
   }

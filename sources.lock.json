@@ -98,6 +98,27 @@
       "title": "ICO — 72 hours: how to respond to a personal data breach (UK GDPR / DPA 2018)",
       "source_url": "https://ico.org.uk/for-organisations/advice-for-small-organisations/personal-data-breaches/72-hours-how-to-respond-to-a-personal-data-breach/",
       "checked_on": "2026-12-05"
+    },
+    {
+      "rule_id": "IN-DPDP-NOTICE-CONSENT",
+      "country": "in",
+      "title": "MeitY Gazette — Digital Personal Data Protection Rules, 2025 (Rule 3 Independent Notice & Contact/DPO)",
+      "source_url": "https://www.meity.gov.in/static/uploads/2025/02/f8a8e97a91091543fe19139cac7514a1.pdf",
+      "checked_on": "2026-12-07"
+    },
+    {
+      "rule_id": "IN-DPDP-72H-BREACH",
+      "country": "in",
+      "title": "MeitY Gazette — Digital Personal Data Protection Rules, 2025 (Rules 6 & 7: 72-Hour Breach Intimation & 1-Year Logs)",
+      "source_url": "https://www.meity.gov.in/static/uploads/2025/02/f8a8e97a91091543fe19139cac7514a1.pdf",
+      "checked_on": "2026-12-07"
+    },
+    {
+      "rule_id": "IN-CERTIN-70B-6H-INCIDENT",
+      "country": "in",
+      "title": "CERT-In — Directions under sub-section (6) of section 70B of IT Act, 2000 (6h Incident SLA & 180d ICT Logs)",
+      "source_url": "https://www.cert-in.org.in/PDF/CERT-In_Directions_70B_28.04.2022.pdf",
+      "checked_on": "2026-12-07"
     }
   ]
 }
