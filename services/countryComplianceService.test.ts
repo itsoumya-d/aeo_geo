@@ -438,4 +438,67 @@ describe('Country Compliance Pack Engine (US baseline + DE Germany)', () => {
     expect(pack.name).toBe('United Kingdom');
     expect(() => loadCountryPack('fr')).toThrowError(UnsupportedCountryError);
   });
+
+  it('IN-DPDP-NOTICE-CONSENT: validates DPDP Rules 2025 independent itemised notice and DPO/contact details (https://www.meity.gov.in/static/uploads/2025/02/f8a8e97a91091543fe19139cac7514a1.pdf)', () => {
+    const src = 'https://www.meity.gov.in/static/uploads/2025/02/f8a8e97a91091543fe19139cac7514a1.pdf';
+    const incomplete = evaluateCountryCompliance(
+      {
+        domain: 'shop.example.in',
+        hasPrivacyPolicyLink: true,
+        hasNoticeAtCollection: false,
+        dataProtection: { hasDesignatedDpo: false, dataBreachNotifyHours: 24, cyberIncidentNotifyHours: 4, ictLogRetentionDays: 180 },
+      },
+      'in',
+    );
+    expect(incomplete.compliant).toBe(false);
+    const finding = incomplete.findings.find((f) => f.ruleId === 'IN-DPDP-NOTICE-CONSENT');
+    expect(finding?.passed).toBe(false);
+    expect(finding?.sourceUrl).toBe(src);
+  });
+
+  it('IN-DPDP-72H-BREACH: enforces 72-hour DPDP Board personal data breach reporting boundary (https://www.meity.gov.in/static/uploads/2025/02/f8a8e97a91091543fe19139cac7514a1.pdf)', () => {
+    const src = 'https://www.meity.gov.in/static/uploads/2025/02/f8a8e97a91091543fe19139cac7514a1.pdf';
+    const base: WebsiteGovernanceInput = {
+      domain: 'fintech.example.in',
+      hasPrivacyPolicyLink: true,
+      hasNoticeAtCollection: true,
+    };
+    const ok = evaluateCountryCompliance(
+      { ...base, dataProtection: { hasDesignatedDpo: true, dataBreachNotifyHours: 72, cyberIncidentNotifyHours: 6, ictLogRetentionDays: 180 } },
+      'in',
+    );
+    expect(ok.compliant).toBe(true);
+    const late = evaluateCountryCompliance(
+      { ...base, dataProtection: { hasDesignatedDpo: true, dataBreachNotifyHours: 73, cyberIncidentNotifyHours: 6, ictLogRetentionDays: 180 } },
+      'in',
+    );
+    expect(late.compliant).toBe(false);
+    const finding = late.findings.find((f) => f.ruleId === 'IN-DPDP-72H-BREACH');
+    expect(finding?.passed).toBe(false);
+    expect(finding?.sourceUrl).toBe(src);
+  });
+
+  it('IN-CERTIN-70B-6H-INCIDENT: enforces CERT-In 6-hour cyber incident SLA and 180-day ICT log retention (https://www.cert-in.org.in/PDF/CERT-In_Directions_70B_28.04.2022.pdf)', () => {
+    const src = 'https://www.cert-in.org.in/PDF/CERT-In_Directions_70B_28.04.2022.pdf';
+    const badLogs = evaluateCountryCompliance(
+      {
+        domain: 'payments.example.in',
+        hasPrivacyPolicyLink: true,
+        hasNoticeAtCollection: true,
+        dataProtection: { hasDesignatedDpo: true, dataBreachNotifyHours: 48, cyberIncidentNotifyHours: 7, ictLogRetentionDays: 90 },
+      },
+      'in',
+    );
+    expect(badLogs.compliant).toBe(false);
+    const finding = badLogs.findings.find((f) => f.ruleId === 'IN-CERTIN-70B-6H-INCIDENT');
+    expect(finding?.passed).toBe(false);
+    expect(finding?.sourceUrl).toBe(src);
+  });
+
+  it('normalizes case for IN pack selection while rejecting unknown countries', () => {
+    const pack = loadCountryPack('IN');
+    expect(pack.country).toBe('in');
+    expect(pack.name).toBe('India');
+    expect(() => loadCountryPack('zz')).toThrowError(UnsupportedCountryError);
+  });
 });
