@@ -7,6 +7,7 @@ import {
   InvalidReportError,
   type ComplianceReportRenderer,
 } from './compliance-report-renderer';
+import { angularReportRenderer } from './angular-report-renderer';
 import { flutterReportRenderer } from './flutter-report-renderer';
 import { reactReportRenderer } from './react-report-renderer';
 
@@ -17,12 +18,14 @@ export {
   type ComplianceReportRenderer,
   type RendererCapabilities,
 } from './compliance-report-renderer';
+export { angularReportRenderer } from './angular-report-renderer';
 export { reactReportRenderer } from './react-report-renderer';
 export { flutterReportRenderer } from './flutter-report-renderer';
 
 export const reportRenderers: Readonly<Record<string, ComplianceReportRenderer>> = {
   react: reactReportRenderer,
   flutter: flutterReportRenderer,
+  angular: angularReportRenderer,
 };
 
 export function getReportRenderer(id: string): ComplianceReportRenderer {

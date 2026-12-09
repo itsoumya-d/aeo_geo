@@ -56,31 +56,32 @@ The browser audit path is:
 
 The public crawl and audit contracts in `aeo_geo` integrate directly with [`entity-embed-eval`](https://github.com/itsoumya-d/entity-embed-eval) via `integrations/aeo_geo/adapter.py` ([PR #19](https://github.com/itsoumya-d/entity-embed-eval/pull/19)), running end-to-end with `python3 integrations/aeo_geo/example.py`.
 
-## Report Rendering Targets (React + Flutter)
+## Report Rendering Targets (React + Flutter + Angular)
 
 One core report model (`CountryComplianceReport` from `services/countryComplianceService.ts`), one renderer interface per UI framework under `targets/` — add a framework by implementing `ComplianceReportRenderer` beside the existing targets, never by touching the model or the other targets:
 
-| Capability | React (`targets/react-report-renderer.ts`) | Flutter (`targets/flutter-report-renderer.ts`) |
-|---|---|---|
-| Title + domain | ✓ | ✓ |
-| Findings list | ✓ | ✓ |
-| Passed/failed summary | ✓ | ✓ |
-| External source links | ✓ (`<a href>`) | — (plain text) |
-| Interactive charts | — | — |
+| Capability | React (`targets/react-report-renderer.ts`) | Flutter (`targets/flutter-report-renderer.ts`) | Angular (`targets/angular-report-renderer.ts`) |
+|---|---|---|---|
+| Title + domain | ✓ | ✓ | ✓ |
+| Findings list | ✓ | ✓ | ✓ |
+| Passed/failed summary | ✓ | ✓ | ✓ |
+| External source links | ✓ (`<a href>`) | — (plain text) | ✓ (`<a href>`) |
+| Interactive charts | — | — | — |
 
 ```typescript
 import { getReportRenderer } from './targets/index';
 
-const dart = getReportRenderer('flutter').render(report); // Dart StatelessWidget source
-const jsx = getReportRenderer('react').render(report);     // JSX snippet for the web app
+const dart = getReportRenderer('flutter').render(report);   // Dart StatelessWidget source
+const jsx = getReportRenderer('react').render(report);       // JSX snippet for React
+const ng = getReportRenderer('angular').render(report);      // Standalone @Component snippet for Angular
 ```
 
-Measured conformance (`npx vitest run services/report-renderer-conformance.test.ts`): 5/5 tests passing in 885ms — the same fixture report through both targets, capability flags asserted against actual output, malformed reports rejected identically, unknown renderer ids listing the available targets.
+Measured conformance (`npx vitest run services/report-renderer-conformance.test.ts`): `2/3` UI frameworks (`5` tests) before -> **`3/3` UI frameworks (`6` tests, including Angular `{{ }}` template interpolation escaping)** passing after.
 
 ### Limits
-- Both targets emit static strings (JSX snippet / Dart source); interactive charts and animations are declared unsupported in every target's capability table.
-- Generated Dart is not compiled here (no Flutter SDK in CI) — the Flutter target is verified by conformance tests on its output text, not by `flutter analyze`.
-- Source URLs are escaped per target language (HTML entities for React, backslash escapes for Dart strings) so report text cannot break out of either output.
+- All three targets emit static component/template strings (JSX / Dart / Angular standalone `@Component`); interactive charts and animations are declared unsupported in every target's capability table.
+- Generated Dart and Angular snippets are verified by conformance tests on output structure and escaping, not compiled inside separate Flutter/Angular workspaces in CI.
+- Source URLs and untrusted finding summaries are escaped per target language (HTML entities for React, backslash escapes for Dart strings, HTML + `{{`/`}}` entity escapes for Angular).
 
 ## Workflow Scheme Migration & Issue Hierarchy Engine
 
