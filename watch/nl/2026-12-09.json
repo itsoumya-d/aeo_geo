@@ -1,0 +1,31 @@
+{
+  "date": "2026-12-09",
+  "country": "nl",
+  "changes": [
+    {
+      "source_url": "https://www.autoriteitpersoonsgegevens.nl/en/themes/internet-and-smart-devices/cookies",
+      "rule_ids": [
+        "NL-TW-11-7A-COOKIES"
+      ],
+      "old_hash": "42b78fe42f69e76454d55880783f6b3f8bd3db7909a08ec44295af55e9ded726",
+      "new_hash": "01c355221824fd49b32dcff4b7d699fbbe6c0090a452f0ca1f7bd0e76f1da914",
+      "changed_lines": [
+        "-Cookies are small files that a website or app owner places on your device, such as a computer, smartphone or tablet. This happens when you visit a website or use an app.",
+        "+Cookies are small files that a website or app owner places on your device, such as a computer, smartphone or tablet. This happens when you visit a website or use an app. For some cookies, the website owner needs your consent. The website owner usually asks for this via a cookie banner.",
+        "-Some cookies are necessary to make a website or an app work properly (functional cookies). Cookies enable the owner of the website or app or third parties involved to collect and store information about your visit or about you as a visitor. For example, what your interests are, how healthy you are, and for which political party you vote.",
+        "-If you do not give consent for cookies, you can still use most websites and apps normally.",
+        "+Are you unsure about a cookie banner?",
+        "+A good cookie banner complies with four rules of thumb. For example, it should be just as easy to refuse cookies as it is to accept them. Do you think a cookie banner does not comply with these rules of thumb? If so, please contact the website owner first. The contact details are usually available on the website itself, for example on the contact page or in the privacy policy. If you cannot resolve the issue together, please submit a tip-off to the AP.",
+        "+Cookies enable the owner of the website or app or third parties involved to collect and store information about your visit or about you as a visitor. For example, what your interests are, how healthy you are, and for which political party you vote. If you do not give consent for cookies, you can still use most websites and apps normally.",
+        "+How do I report a cookie banner that does not comply with the rules?",
+        "+First, contact the organisation. Let them know that you are unsure whether the cookie banner complies with the rules. You can refer them to the General rules for clear cookie banners page. This page sets out the four rules of thumb that a good cookie banner should meet.",
+        "+If you do not receive a response from the organisation, or if you are not satisfied with their response, you can submit a tip-off to the AP. You can do this anonymously, and it takes about 10 minutes.",
+        "-Where can I turn to if I have a question or complaint about cookies?",
+        "-Do you have questions about cookies on a specific website or app? Contact the owner of the website or app first. Are the cookies placed by a third party? Then you can also contact this organisation. The owner of the website and the third party are obliged to give you information.",
+        "-Do you have a complaint about cookies and how your personal data are processed? And does the website owner not respond? Or are you not satisfied with the response? Then you can submit a complaint to the Autoriteit Persoonsgegevens (AP), the Dutch data protection authority.",
+        "-06 May 2025",
+        "+09 December 2026"
+      ]
+    }
+  ]
+}

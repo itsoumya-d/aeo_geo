@@ -1,0 +1,57 @@
+{
+  "date": "2026-12-09",
+  "country": "us",
+  "changes": [
+    {
+      "source_url": "https://oag.ca.gov/privacy/ccpa",
+      "rule_ids": [
+        "US-CCPA-NOTICE-COLLECTION",
+        "US-CCPA-RIGHT-TO-KNOW"
+      ],
+      "old_hash": "a00d2f0322c0b2e54ba12ed17c3f62ceb98d83eea649ecb214cd8dd60f1f22f1",
+      "new_hash": "514ae32a0cc67f70594509495d8a74d74db229399997da7857cdb697de4c16d2",
+      "changed_lines": [
+        "+See Civil Code section 1798.145 for more exceptions.",
+        "+If you do not know why a business denied your request to know, follow up with the business to ask it for its reasons.",
+        "+6. Why did I get a response that the business is a service provider that does not have to act on my request?",
+        "+Many businesses use other businesses to provide services for them. For example, a retailer may contract with a payment card processor to process customer credit card transactions or a shipping company to deliver orders. These entities may qualify as \u201cservice providers\u201d under the CCPA.",
+        "+The CCPA treats service providers differently than the businesses they serve. It is the business that is responsible for responding to consumer requests. If you submit a request to know to a service provider of a business instead of the business itself, the service provider may deny the request. You must submit your request to the business itself.",
+        "+If a service provider has said that it does not or cannot act on your request because it is a service provider, you may follow up to ask who the business is. However, sometimes the service provider will not be able to provide that information. You may be able to determine who the business is based on the services that the service provider provides, although sometimes this may be difficult or impossible.",
+        "+Back To Top",
+        "+D. REQUESTS TO DELETE",
+        "+1. What is my right to delete personal information?",
+        "+You may request that businesses delete personal information they collected from you and to tell their service providers to do the same. However, there are many exceptions (see FAQ D.5) that allow businesses to keep your personal information.",
+        "+2. How do I submit my right to delete?",
+        "+Review the business\u2019s privacy policy, which must include instructions on how you can submit your request to delete.",
+        "+Businesses must designate at least two methods for you to submit your request\u2014for example, a toll-free number, email address, website form, or hard copy form. However, if a business operates exclusively online, it only needs to provide an email address for submitting requests.",
+        "+Businesses cannot make you create an account just to submit a deletion request, but if you already have an account with the business, it may require you to submit your request through that account.",
+        "+Make sure you submit your deletion request through one of the business\u2019s designated methods, which may be different from its normal customer service contact information.",
+        "+If a business\u2019s designated method of submitting requests to delete is not working, notify the business in writing and consider submitting your request through another designated method if possible.",
+        "+3. How long does the business have to respond to my request to delete?",
+        "+Businesses must respond to your request within 45 calendar days. They can extend that deadline by another 45 days (90 days total) if they notify you.",
+        "+If you submitted a request to delete and have not received any response within the timeline, check the business\u2019s privacy policy to make sure you submitted your request through the designated way. Follow up with the business to see if the business is subject to the CCPA and to follow up on your request.",
+        "+4. Why is the business asking me for more information?",
+        "+Businesses must verify that the person making a request to delete is the consumer about whom the business has personal information. Businesses may need to ask you for additional information for verification purposes. If the business asks for personal information to verify your identity, it can only use that information for this verification purpose.",
+        "+5. Why did the business deny my request to delete?",
+        "+There are exceptions to the right to delete. Common reasons why businesses may keep your personal information include:",
+        "+If the information is exempt from the CCPA. This includes:",
+        "+Publicly available information (such as your address, which is often in public real estate/property records). However, if you are a law enforcement officer, public official, or Safe at Home participant (available to victims of domestic violence, stalking, sexual assault, human trafficking, elder and dependent abuse, as well as reproductive health workers), you may request a website to not publicly post your address as described here.",
+        "+Certain types of information such as medical information or consumer credit reporting information.",
+        "+The business cannot verify your request",
+        "+To complete your transaction, provide a reasonably anticipated product or service, or for certain warranty and product recall purposes",
+        "+For certain business security practices",
+        "+For certain internal uses that are compatible with reasonable consumer expectations or the context in which the information was provided",
+        "+To comply with legal obligations, exercise legal claims or rights, or defend legal claims",
+        "+If the personal information is certain medical information, consumer credit reporting information, or other types of information exempt from the CCPA",
+        "+See Civil Code sections 1798.105(d) and 1798.145 for more exceptions.",
+        "+If you do not know why a business denied your request to delete, follow up with the business to ask it for its reasons.",
+        "+6. Why did I get a response that the business is a service provider that does not have to act on my request?",
+        "+Many businesses use other businesses to provide services for them. For example, a retailer may contract with a payment card processor to process customer credit card transactions or a shipping company to deliver orders. These entities may qualify as \u201cservice providers\u201d under the CCPA.",
+        "+The CCPA treats service providers differently than the businesses they serve. It is the business that is responsible for responding to consumer requests. If you submit a request to delete to a service provider of a business instead of the business itself, the service provider may deny the request. You must submit your request to the business itself.",
+        "+If a service provider has said that it does not or cannot act on your request because it is a service provider, you may follow up to ask who the business is. However, sometimes the service provider will not be able to provide that information. You may be able to determine who the business is based on the services that the service provider provides, although sometimes this may be difficult or impossible.",
+        "+7. Why is a debt collector still calling me about my debt even though I asked it to delete my information?",
+        "+Creditors, collection agencies, and other debt collectors can still try to collect debts that you owe even if you asked them to delete your personal information. Learn more about debt collectors\u2014including what they can and can\u2019t do\u2014here."
+      ]
+    }
+  ]
+}

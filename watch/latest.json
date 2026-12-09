@@ -1,5 +1,5 @@
 {
-  "checked_on": "2026-12-08",
+  "checked_on": "2026-12-09",
   "sources": {
     "https://oag.ca.gov/privacy/ccpa": {
       "country": "us",
@@ -7,9 +7,9 @@
         "US-CCPA-NOTICE-COLLECTION",
         "US-CCPA-RIGHT-TO-KNOW"
       ],
-      "content_sha256": "a00d2f0322c0b2e54ba12ed17c3f62ceb98d83eea649ecb214cd8dd60f1f22f1",
-      "last_changed_on": "2026-12-08",
-      "last_checked_on": "2026-12-08",
+      "content_sha256": "514ae32a0cc67f70594509495d8a74d74db229399997da7857cdb697de4c16d2",
+      "last_changed_on": "2026-12-09",
+      "last_checked_on": "2026-12-09",
       "status": "ok",
       "lines": [
         "California Consumer Privacy Act (CCPA) | State of California - Department of Justice - Office of the Attorney General",
@@ -271,7 +271,7 @@
       ],
       "content_sha256": "a5038714df1bb0349d893cd1e45edcbbb141a5546e8c53185ce8af77241bd496",
       "last_changed_on": "2026-12-01",
-      "last_checked_on": "2026-12-08",
+      "last_checked_on": "2026-12-09",
       "status": "error",
       "error": "URLError: <urlopen error timed out>",
       "lines": [
@@ -320,7 +320,7 @@
       ],
       "content_sha256": "b3d77aff402ffb1bde6a9162e2f3dec1ad520ecd92a50fe44379e48abfe9214a",
       "last_changed_on": "2026-12-01",
-      "last_checked_on": "2026-12-08",
+      "last_checked_on": "2026-12-09",
       "status": "error",
       "error": "URLError: <urlopen error timed out>",
       "lines": [
@@ -349,7 +349,7 @@
       ],
       "content_sha256": "b83c4cbbe3455779b59e80761413130cfca59e23e5d75ffd976745bb7f742655",
       "last_changed_on": "2026-12-01",
-      "last_checked_on": "2026-12-08",
+      "last_checked_on": "2026-12-09",
       "status": "error",
       "error": "URLError: <urlopen error timed out>",
       "lines": [
@@ -375,7 +375,7 @@
       ],
       "content_sha256": "f91d1724dab5eecca2f6f186b7f3b0140961c4e1cfd62840d2465fe5c732432c",
       "last_changed_on": "2026-12-02",
-      "last_checked_on": "2026-12-08",
+      "last_checked_on": "2026-12-09",
       "status": "ok",
       "lines": [
         "Regels voor bedrijfscorrespondentie | Ondernemersplein",
@@ -498,9 +498,9 @@
       "rule_ids": [
         "NL-TW-11-7A-COOKIES"
       ],
-      "content_sha256": "42b78fe42f69e76454d55880783f6b3f8bd3db7909a08ec44295af55e9ded726",
-      "last_changed_on": "2026-12-02",
-      "last_checked_on": "2026-12-08",
+      "content_sha256": "01c355221824fd49b32dcff4b7d699fbbe6c0090a452f0ca1f7bd0e76f1da914",
+      "last_changed_on": "2026-12-09",
+      "last_checked_on": "2026-12-09",
       "status": "ok",
       "lines": [
         "Cookies | Autoriteit Persoonsgegevens",
@@ -533,7 +533,7 @@
         "Themes",
         "Internet and 'smart' devices",
         "Cookies",
-        "Cookies are small files that a website or app owner places on your device, such as a computer, smartphone or tablet. This happens when you visit a website or use an app.",
+        "Cookies are small files that a website or app owner places on your device, such as a computer, smartphone or tablet. This happens when you visit a website or use an app. For some cookies, the website owner needs your consent. The website owner usually asks for this via a cookie banner.",
         "On this page",
         "General information",
         "Was this information helpful?",
@@ -547,9 +547,10 @@
         "Submit",
         "Leave this field blank",
         "* Required",
-        "Some cookies are necessary to make a website or an app work properly (functional cookies). Cookies enable the owner of the website or app or third parties involved to collect and store information about your visit or about you as a visitor. For example, what your interests are, how healthy you are, and for which political party you vote.",
-        "If you do not give consent for cookies, you can still use most websites and apps normally.",
+        "Are you unsure about a cookie banner?",
+        "A good cookie banner complies with four rules of thumb. For example, it should be just as easy to refuse cookies as it is to accept them. Do you think a cookie banner does not comply with these rules of thumb? If so, please contact the website owner first. The contact details are usually available on the website itself, for example on the contact page or in the privacy policy. If you cannot resolve the issue together, please submit a tip-off to the AP.",
         "Types of cookies",
+        "Cookies enable the owner of the website or app or third parties involved to collect and store information about your visit or about you as a visitor. For example, what your interests are, how healthy you are, and for which political party you vote. If you do not give consent for cookies, you can still use most websites and apps normally.",
         "There are 3 types of cookies:",
         "functional cookies;",
         "limited analytics cookies;",
@@ -576,6 +577,9 @@
         "Cookies and your organisation: make sure you have a good cookie policy in place",
         "This is how the AP monitors the use of cookies",
         "Quick answers",
+        "How do I report a cookie banner that does not comply with the rules?",
+        "First, contact the organisation. Let them know that you are unsure whether the cookie banner complies with the rules. You can refer them to the General rules for clear cookie banners page. This page sets out the four rules of thumb that a good cookie banner should meet.",
+        "If you do not receive a response from the organisation, or if you are not satisfied with their response, you can submit a tip-off to the AP. You can do this anonymously, and it takes about 10 minutes.",
         "When are organisations allowed to place tracking cookies on my computer?",
         "An organisation is only allowed to place tracking cookies on your device (such as your computer, laptop, smartphone or tablet) if you have been informed about this. And you have given your consent for placing such cookies.",
         "The organisation that wants to place tracking cookies must give advance information about:",
@@ -594,9 +598,6 @@
         "Is a website or an app allowed to refuse me access if I do not accept tracking cookies?",
         "No. You must be able to use the website or the app normally, even if you do not give consent for placing (tracking) cookies.",
         "When presented with a cookie wall, you will be denied access to the website or app if you refuse tracking cookies. Refusing tracking cookies will have negative consequences for you. That is why these type of cookie walls are prohibited under the GDPR.",
-        "Where can I turn to if I have a question or complaint about cookies?",
-        "Do you have questions about cookies on a specific website or app? Contact the owner of the website or app first. Are the cookies placed by a third party? Then you can also contact this organisation. The owner of the website and the third party are obliged to give you information.",
-        "Do you have a complaint about cookies and how your personal data are processed? And does the website owner not respond? Or are you not satisfied with the response? Then you can submit a complaint to the Autoriteit Persoonsgegevens (AP), the Dutch data protection authority.",
         "Decisions",
         "Decision on fine AS Watson - Kruidvat",
         "The Autoriteit Persoonsgegevens (AP), the Dutch data protection authority, has imposed a fine of 600,000 euros...",
@@ -627,7 +628,7 @@
         "Go to subject",
         "Bekijk alle thema's",
         "This page was last edited on",
-        "06 May 2025",
+        "09 December 2026",
         ".",
         "Actieknoppen",
         "Report data breach",
@@ -653,7 +654,7 @@
       ],
       "content_sha256": "6fc72c41546958f1dce365e4952996c16f6ea73e11def2c16db8cd0a9d9fc5a1",
       "last_changed_on": "2026-12-02",
-      "last_checked_on": "2026-12-08",
+      "last_checked_on": "2026-12-09",
       "status": "ok",
       "lines": [
         "Zo meldt u een datalek | Autoriteit Persoonsgegevens",
@@ -858,7 +859,7 @@
       ],
       "content_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
       "last_changed_on": "2026-12-07",
-      "last_checked_on": "2026-12-08",
+      "last_checked_on": "2026-12-09",
       "status": "ok",
       "lines": []
     },
@@ -867,9 +868,9 @@
       "rule_ids": [
         "SG-IRAS-GST-PRICE-DISPLAY"
       ],
-      "content_sha256": "bed464c9ad62998fe8b745533ff71a00a193631cb8bd54597c9556c316c31205",
-      "last_changed_on": "2026-12-04",
-      "last_checked_on": "2026-12-08",
+      "content_sha256": "2adc5642a82447b22f3beb46497592d1f61603ab9bb497d3af098e6d92040dea",
+      "last_changed_on": "2026-12-09",
+      "last_checked_on": "2026-12-09",
       "status": "ok",
       "lines": [
         "IRAS | Displaying and quoting prices",
@@ -1131,7 +1132,7 @@
       ],
       "content_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
       "last_changed_on": "2026-12-07",
-      "last_checked_on": "2026-12-08",
+      "last_checked_on": "2026-12-09",
       "status": "ok",
       "lines": []
     },
@@ -1142,7 +1143,7 @@
       ],
       "content_sha256": "3a797865f97508a555ee47fa666c5aa40e609bdc0079ced6490a089019eb132a",
       "last_changed_on": "2026-12-05",
-      "last_checked_on": "2026-12-08",
+      "last_checked_on": "2026-12-09",
       "status": "ok",
       "lines": [
         "Running a limited company: your responsibilities: Signs, stationery and promotional material - GOV.UK",
@@ -1301,7 +1302,7 @@
       ],
       "content_sha256": "0bcc33f25ecb019278809debb43ddd0e313de33e1ecc721559bce6385ccf695c",
       "last_changed_on": "2026-12-05",
-      "last_checked_on": "2026-12-08",
+      "last_checked_on": "2026-12-09",
       "status": "ok",
       "lines": [
         "Cookies and similar technologies | ICO",
@@ -1502,7 +1503,7 @@
       ],
       "content_sha256": "0d85dc070e0e8811cfcb092a9ec0595c54b907da26a43874d540e303743f41bb",
       "last_changed_on": "2026-12-05",
-      "last_checked_on": "2026-12-08",
+      "last_checked_on": "2026-12-09",
       "status": "ok",
       "lines": [
         "72 hours - how to respond to a personal data breach | ICO",
@@ -1621,7 +1622,7 @@
       ],
       "content_sha256": null,
       "last_changed_on": "2026-12-07",
-      "last_checked_on": "2026-12-08",
+      "last_checked_on": "2026-12-09",
       "status": "error",
       "error": "HTTPError: HTTP Error 403: Forbidden",
       "lines": []
@@ -1633,7 +1634,7 @@
       ],
       "content_sha256": "1b51a13f0d83846236dd566147102142723db13df6318109a968ea7e589fbda4",
       "last_changed_on": "2026-12-07",
-      "last_checked_on": "2026-12-08",
+      "last_checked_on": "2026-12-09",
       "status": "ok",
       "lines": [
         "%PDF-1.5",
