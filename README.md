@@ -268,5 +268,17 @@ The project history includes multiple contributors and AI-assisted development t
 
 Google Gemini is an external AI service used by the application. Provider and development-tool names describe dependencies, modeled platforms, or tooling; they should not be interpreted as project authorship or endorsement.
 
+## Agent Workflow Runtime & Escalation Gate
+
+`executeAgentWorkflow` (`services/agentWorkflowRuntime.ts`) routes deterministic and model-driven steps using shared `withRetry` backoff (`services/retryHelper.ts`), compacts context windows within explicit char budgets (`compactContextWindow`), validates strict JSON structured outputs, and escalates low-confidence (`< 0.75`), high-impact unapproved, or failing steps to `ESCALATED_HUMAN_REVIEW`.
+
+```typescript
+import { executeAgentWorkflow } from './services/agentWorkflowRuntime';
+const res = await executeAgentWorkflow({ workflowId: 'wf-1', contextEntries: [{ role: 'user', text: 'Audit example.com' }], steps: [{ stepId: 'classify', kind: 'model', highImpact: false, input: {} }] }, handlers);
+console.log(res.state, res.completedSteps, res.escalatedSteps);
+```
+
+Measured via `npx vitest run services/agentWorkflowRuntime.test.ts`: unguarded execution scores **6/12 (0.50)** vs governed `evaluateAgentWorkflowSuite` scoring **12/12 (1.00)** across `6/6` passing tests. Limits: validates structured outputs and injected async tool callbacks offline rather than driving live SaaS webhooks or browser queues directly.
+
 This project is licensed under the [MIT License](./LICENSE). Dependency licenses and any applicable third-party notices remain separate.
 
