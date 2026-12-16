@@ -15,6 +15,32 @@
         "-09 December 2026",
         "+15 December 2026"
       ]
+    },
+    {
+      "source_url": "https://ondernemersplein.overheid.nl/wetten-en-regels/regels-voor-bedrijfscorrespondentie/",
+      "rule_ids": [
+        "NL-BW-3-15D-DISCLOSURE"
+      ],
+      "old_hash": "f91d1724dab5eecca2f6f186b7f3b0140961c4e1cfd62840d2465fe5c732432c",
+      "new_hash": "c9e9612fb29cd421014215bbb69e9b2b6a351c62c76e0a723a0268c7d56a906f",
+      "changed_lines": [
+        "+1 van 5 sterren",
+        "+2 van 5 sterren",
+        "+3 van 5 sterren",
+        "+4 van 5 sterren",
+        "+5 van 5 sterren"
+      ]
+    },
+    {
+      "source_url": "https://www.autoriteitpersoonsgegevens.nl/themas/beveiliging/datalekken/zo-meldt-u-een-datalek",
+      "rule_ids": [
+        "NL-AVG-33-DATALEK-72H"
+      ],
+      "old_hash": "6fc72c41546958f1dce365e4952996c16f6ea73e11def2c16db8cd0a9d9fc5a1",
+      "new_hash": "5ab65ad2341c375831fc26293ff27b86f40e06f48410acf4be25d479fea118ef",
+      "changed_lines": [
+        "+Datalekregister"
+      ]
     }
   ]
 }

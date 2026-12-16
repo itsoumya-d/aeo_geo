@@ -373,8 +373,8 @@
       "rule_ids": [
         "NL-BW-3-15D-DISCLOSURE"
       ],
-      "content_sha256": "f91d1724dab5eecca2f6f186b7f3b0140961c4e1cfd62840d2465fe5c732432c",
-      "last_changed_on": "2026-12-02",
+      "content_sha256": "c9e9612fb29cd421014215bbb69e9b2b6a351c62c76e0a723a0268c7d56a906f",
+      "last_changed_on": "2026-12-16",
       "last_checked_on": "2026-12-16",
       "status": "ok",
       "lines": [
@@ -459,6 +459,11 @@
         "Dit artikel is gerelateerd aan:",
         "Administratie",
         "Wat vindt u van deze pagina?(vraag 1 van max 3)",
+        "1 van 5 sterren",
+        "2 van 5 sterren",
+        "3 van 5 sterren",
+        "4 van 5 sterren",
+        "5 van 5 sterren",
         "Dat vinden wij jammer. Kunt u aangeven waarom u ontevreden bent?(vraag 2 van 3)",
         "De informatie is niet compleet",
         "Ik begrijp de informatie niet",
@@ -652,8 +657,8 @@
       "rule_ids": [
         "NL-AVG-33-DATALEK-72H"
       ],
-      "content_sha256": "6fc72c41546958f1dce365e4952996c16f6ea73e11def2c16db8cd0a9d9fc5a1",
-      "last_changed_on": "2026-12-02",
+      "content_sha256": "5ab65ad2341c375831fc26293ff27b86f40e06f48410acf4be25d479fea118ef",
+      "last_changed_on": "2026-12-16",
       "last_checked_on": "2026-12-16",
       "status": "ok",
       "lines": [
@@ -809,6 +814,7 @@
         "Datalekken",
         "Bekijk ook",
         "Wat is een datalek?",
+        "Datalekregister",
         "Datalek voorkomen en voorbereid zijn",
         "Datalek? Dit moet u doen",
         "Datalek: wel of niet melden",
