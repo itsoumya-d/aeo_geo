@@ -1,5 +1,5 @@
 {
-  "checked_on": "2026-12-15",
+  "checked_on": "2026-12-16",
   "sources": {
     "https://oag.ca.gov/privacy/ccpa": {
       "country": "us",
@@ -9,7 +9,7 @@
       ],
       "content_sha256": "514ae32a0cc67f70594509495d8a74d74db229399997da7857cdb697de4c16d2",
       "last_changed_on": "2026-12-09",
-      "last_checked_on": "2026-12-15",
+      "last_checked_on": "2026-12-16",
       "status": "ok",
       "lines": [
         "California Consumer Privacy Act (CCPA) | State of California - Department of Justice - Office of the Attorney General",
@@ -271,7 +271,7 @@
       ],
       "content_sha256": "a5038714df1bb0349d893cd1e45edcbbb141a5546e8c53185ce8af77241bd496",
       "last_changed_on": "2026-12-01",
-      "last_checked_on": "2026-12-15",
+      "last_checked_on": "2026-12-16",
       "status": "error",
       "error": "URLError: <urlopen error timed out>",
       "lines": [
@@ -320,7 +320,7 @@
       ],
       "content_sha256": "b3d77aff402ffb1bde6a9162e2f3dec1ad520ecd92a50fe44379e48abfe9214a",
       "last_changed_on": "2026-12-01",
-      "last_checked_on": "2026-12-15",
+      "last_checked_on": "2026-12-16",
       "status": "error",
       "error": "URLError: <urlopen error timed out>",
       "lines": [
@@ -349,7 +349,7 @@
       ],
       "content_sha256": "b83c4cbbe3455779b59e80761413130cfca59e23e5d75ffd976745bb7f742655",
       "last_changed_on": "2026-12-01",
-      "last_checked_on": "2026-12-15",
+      "last_checked_on": "2026-12-16",
       "status": "error",
       "error": "URLError: <urlopen error timed out>",
       "lines": [
@@ -375,7 +375,7 @@
       ],
       "content_sha256": "f91d1724dab5eecca2f6f186b7f3b0140961c4e1cfd62840d2465fe5c732432c",
       "last_changed_on": "2026-12-02",
-      "last_checked_on": "2026-12-15",
+      "last_checked_on": "2026-12-16",
       "status": "ok",
       "lines": [
         "Regels voor bedrijfscorrespondentie | Ondernemersplein",
@@ -498,9 +498,9 @@
       "rule_ids": [
         "NL-TW-11-7A-COOKIES"
       ],
-      "content_sha256": "01c355221824fd49b32dcff4b7d699fbbe6c0090a452f0ca1f7bd0e76f1da914",
-      "last_changed_on": "2026-12-09",
-      "last_checked_on": "2026-12-15",
+      "content_sha256": "075ec318732b6f79df0fcb9d93aeef979c12c0d2f1da8c2e123445274b9220f7",
+      "last_changed_on": "2026-12-16",
+      "last_checked_on": "2026-12-16",
       "status": "ok",
       "lines": [
         "Cookies | Autoriteit Persoonsgegevens",
@@ -533,7 +533,7 @@
         "Themes",
         "Internet and 'smart' devices",
         "Cookies",
-        "Cookies are small files that a website or app owner places on your device, such as a computer, smartphone or tablet. This happens when you visit a website or use an app. For some cookies, the website owner needs your consent. The website owner usually asks for this via a cookie banner.",
+        "When you visit a website or use an app, it may leave information in your browser. Upon your next visit, the website or app can use that information again. For example, to remember your preferences, keep you logged in, or track your online behavior. Cookies are one of the techniques used for this purpose. Some cookies require your consent, which is typically requested via a cookie banner.",
         "On this page",
         "General information",
         "Was this information helpful?",
@@ -628,7 +628,7 @@
         "Go to subject",
         "Bekijk alle thema's",
         "This page was last edited on",
-        "09 December 2026",
+        "15 December 2026",
         ".",
         "Actieknoppen",
         "Report data breach",
@@ -654,7 +654,7 @@
       ],
       "content_sha256": "6fc72c41546958f1dce365e4952996c16f6ea73e11def2c16db8cd0a9d9fc5a1",
       "last_changed_on": "2026-12-02",
-      "last_checked_on": "2026-12-15",
+      "last_checked_on": "2026-12-16",
       "status": "ok",
       "lines": [
         "Zo meldt u een datalek | Autoriteit Persoonsgegevens",
@@ -859,7 +859,7 @@
       ],
       "content_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
       "last_changed_on": "2026-12-15",
-      "last_checked_on": "2026-12-15",
+      "last_checked_on": "2026-12-16",
       "status": "ok",
       "lines": []
     },
@@ -870,7 +870,7 @@
       ],
       "content_sha256": "96648c31fa9fac8b77669b1802809a15fa5c0f57773a60e1b47b4fcb5f990caf",
       "last_changed_on": "2026-12-15",
-      "last_checked_on": "2026-12-15",
+      "last_checked_on": "2026-12-16",
       "status": "ok",
       "lines": [
         "IRAS | Displaying and quoting prices",
@@ -1132,7 +1132,7 @@
       ],
       "content_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
       "last_changed_on": "2026-12-15",
-      "last_checked_on": "2026-12-15",
+      "last_checked_on": "2026-12-16",
       "status": "ok",
       "lines": []
     },
@@ -1143,7 +1143,7 @@
       ],
       "content_sha256": "3a797865f97508a555ee47fa666c5aa40e609bdc0079ced6490a089019eb132a",
       "last_changed_on": "2026-12-05",
-      "last_checked_on": "2026-12-15",
+      "last_checked_on": "2026-12-16",
       "status": "ok",
       "lines": [
         "Running a limited company: your responsibilities: Signs, stationery and promotional material - GOV.UK",
@@ -1302,7 +1302,7 @@
       ],
       "content_sha256": "0bcc33f25ecb019278809debb43ddd0e313de33e1ecc721559bce6385ccf695c",
       "last_changed_on": "2026-12-12",
-      "last_checked_on": "2026-12-15",
+      "last_checked_on": "2026-12-16",
       "status": "ok",
       "lines": [
         "Cookies and similar technologies | ICO",
@@ -1503,7 +1503,7 @@
       ],
       "content_sha256": "0d85dc070e0e8811cfcb092a9ec0595c54b907da26a43874d540e303743f41bb",
       "last_changed_on": "2026-12-12",
-      "last_checked_on": "2026-12-15",
+      "last_checked_on": "2026-12-16",
       "status": "ok",
       "lines": [
         "72 hours - how to respond to a personal data breach | ICO",
@@ -1622,7 +1622,7 @@
       ],
       "content_sha256": null,
       "last_changed_on": "2026-12-07",
-      "last_checked_on": "2026-12-15",
+      "last_checked_on": "2026-12-16",
       "status": "error",
       "error": "HTTPError: HTTP Error 403: Forbidden",
       "lines": []
@@ -1634,7 +1634,7 @@
       ],
       "content_sha256": "1b51a13f0d83846236dd566147102142723db13df6318109a968ea7e589fbda4",
       "last_changed_on": "2026-12-07",
-      "last_checked_on": "2026-12-15",
+      "last_checked_on": "2026-12-16",
       "status": "ok",
       "lines": [
         "%PDF-1.5",
