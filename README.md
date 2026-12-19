@@ -280,5 +280,25 @@ console.log(res.state, res.completedSteps, res.escalatedSteps);
 
 Measured via `npx vitest run services/agentWorkflowRuntime.test.ts`: unguarded execution scores **6/12 (0.50)** vs governed `evaluateAgentWorkflowSuite` scoring **12/12 (1.00)** across `6/6` passing tests. Limits: validates structured outputs and injected async tool callbacks offline rather than driving live SaaS webhooks or browser queues directly.
 
+## Schema Migration Rollout & Rollback Guard
+
+After this, developers can validate PostgreSQL migration version ordering, lock-heavy DDL (`CREATE INDEX` without `CONCURRENTLY`, `ALTER COLUMN ... SET NOT NULL`), destructive operations, and reversible rollback plans across `supabase/migrations/` with `analyzeMigrationPlan` (`services/schemaMigrationGuard.ts`) before merging.
+
+```typescript
+import { analyzeMigrationPlan } from './services/schemaMigrationGuard';
+
+const report = analyzeMigrationPlan([
+  {
+    filename: '032_add_audit_tag_index.sql',
+    upSql: 'CREATE INDEX CONCURRENTLY IF NOT EXISTS idx_audits_tag ON public.audits (tag);',
+    downSql: 'DROP INDEX IF EXISTS idx_audits_tag;',
+  },
+]);
+
+console.log(report.safeToApply, report.riskScore, report.rollbackPlan);
+```
+
+Measured via `npx vitest run services/schemaMigrationGuard.test.ts`: unsafe-migration detection recall goes from **0/6 (0.00)** before to **6/6 (1.00)** across 6/6 tests; scanning all 32 checked-in `supabase/migrations/*.sql` files surfaces `1` duplicate version collision (`009_sentinel_cron.sql` colliding with `009_credit_functions.sql`), `25` non-concurrent index builds, `2` `SET NOT NULL` table locks, and `32` missing explicit down scripts. Limits: performs static regex SQL analysis offline rather than executing `EXPLAIN` or transactional dry-runs against a live PostgreSQL instance, and multi-statement PL/pgSQL bodies require explicit `downSql` scripts.
+
 This project is licensed under the [MIT License](./LICENSE). Dependency licenses and any applicable third-party notices remain separate.
 
