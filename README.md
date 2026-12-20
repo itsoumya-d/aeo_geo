@@ -56,6 +56,11 @@ The browser audit path is:
 
 The public crawl and audit contracts in `aeo_geo` integrate directly with [`entity-embed-eval`](https://github.com/itsoumya-d/entity-embed-eval) via `integrations/aeo_geo/adapter.py` ([PR #19](https://github.com/itsoumya-d/entity-embed-eval/pull/19)), running end-to-end with `python3 integrations/aeo_geo/example.py`.
 
+## Cross-Repo Runbook Gate Bridge
+
+The public `POST /api/crawl-site` contract in `aeo_geo` also feeds [`database-operations-sentinel`](https://github.com/itsoumya-d/database-operations-sentinel) via `integrations/aeo_geo/adapter.py` ([PR #39](https://github.com/itsoumya-d/database-operations-sentinel/pull/39)), gating crawled runbooks for tenant isolation, prompt-injection safety, and relevance ranking.
+Run end-to-end from a clean clone: `python3 integrations/aeo_geo/example.py` (exit `0` when SLA holds).
+
 ## Report Rendering Targets (React + Flutter + Angular)
 
 One core report model (`CountryComplianceReport` from `services/countryComplianceService.ts`), one renderer interface per UI framework under `targets/` — add a framework by implementing `ComplianceReportRenderer` beside the existing targets, never by touching the model or the other targets:
