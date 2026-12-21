@@ -305,5 +305,33 @@ console.log(report.safeToApply, report.riskScore, report.rollbackPlan);
 
 Measured via `npx vitest run services/schemaMigrationGuard.test.ts`: unsafe-migration detection recall goes from **0/6 (0.00)** before to **6/6 (1.00)** across 6/6 tests; scanning all 32 checked-in `supabase/migrations/*.sql` files surfaces `1` duplicate version collision (`009_sentinel_cron.sql` colliding with `009_credit_functions.sql`), `25` non-concurrent index builds, `2` `SET NOT NULL` table locks, and `32` missing explicit down scripts. Limits: performs static regex SQL analysis offline rather than executing `EXPLAIN` or transactional dry-runs against a live PostgreSQL instance, and multi-statement PL/pgSQL bodies require explicit `downSql` scripts.
 
+## Report Verify-and-Repair Loop
+
+After this, engineers and CI pipelines can score any `Report` against [`rubric.json`](./rubric.json) (`0–100`, passing threshold `80`), repair strictly mechanical faults (range clamping, missing array containers, duplicate/whitespace trimming, lowercase enums, and parseable ISO dates) across at most `3` JSONL-ledgered rounds, and escalate non-mechanical gaps via `verifyReport` and `repairReportLoop` ([`services/reportVerifyRepair.ts`](./services/reportVerifyRepair.ts)).
+
+### Rubric (`rubric.json`)
+
+| Check ID | Weight | Threshold | Repairable | Scope |
+| --- | --- | --- | --- | --- |
+| `score_bounds` | `20` | `100` | Yes (mechanical) | `overallScore`, `brandConsistencyScore`, `technicalHealth`, `platformScores[*].score`, `quoteLikelihood` finite in `0..100` |
+| `required_containers` | `15` | `100` | Yes (mechanical) | Required arrays initialized; `topicalDominance`, `keywords`, `seoAudit` lists trimmed and deduplicated |
+| `enum_and_format` | `10` | `100` | Yes (mechanical) | Recommendation `impact`/`effort`/`status` uppercase literals, trimmed page URLs, valid ISO-8601 `createdAt` |
+| `platform_coverage` | `25` | `1` | No (human review) | At least one `platformScores` entry with non-empty `reasoning` |
+| `page_findings_present` | `15` | `1` | No (human review) | At least one audited page with valid HTTP(S) URL and non-empty `aiUnderstanding` |
+| `narrative_consistency` | `15` | `1` | No (human review) | Non-empty `consistencyAnalysis` and at least one `seoAudit` finding |
+
+### Measured before / after example
+
+Measured across [`eval/verify_repair_cases.json`](./eval/verify_repair_cases.json) via `npx vitest run services/reportVerifyRepair.test.ts`: passing reports rise from **3/10 (30.0%)** before repair to **7/10 (70.0%)** after `repairReportLoop` (`6/6` tests passing, `10/10` expected outcomes matched). On `mech-out-of-range-scores` (`overallScore: 142`, `brandConsistencyScore: -12`, `keywords: null`, lowercase `"high"` enum):
+
+- **Before (`verifyReport`):** `score = 55 / 100` (`passed: false`; failed `score_bounds`, `required_containers`, `enum_and_format`)
+- **After (`repairReportLoop`, 1 round):** `score = 100 / 100` (`passed: true`, `stoppedReason: "passed"`), emitting one JSONL ledger entry:
+
+```json
+{"round":1,"timestamp":"2026-12-21T06:00:00.000Z","scoreBefore":55,"scoreAfter":100,"passed":true,"appliedFixes":["normalized string list topicalDominance","initialized keywords = []","normalized string list seoAudit.implemented","clamped overallScore 142 -> 100","clamped brandConsistencyScore -12 -> 0","clamped seoAudit.technicalHealth 108 -> 100","clamped platformScores[0].score 115 -> 100","trimmed pages[0].url","clamped pages[0].quoteLikelihood -5 -> 0","normalized pages[0].recommendations[0].impact","normalized pages[0].recommendations[0].effort","normalized pages[0].recommendations[0].status"],"humanReviewItems":[]}
+```
+
+Limits: repairs only structural, formatting, and bounds violations offline; missing AI platform scores, missing page URLs, and blank `consistencyAnalysis` narratives are left untouched in `humanReviewItems`.
+
 This project is licensed under the [MIT License](./LICENSE). Dependency licenses and any applicable third-party notices remain separate.
 

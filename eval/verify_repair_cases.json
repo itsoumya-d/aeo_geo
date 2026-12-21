@@ -1,0 +1,334 @@
+[
+  {
+    "id": "valid-baseline-1",
+    "expectPassAfterRepair": true,
+    "expectHumanReview": false,
+    "report": {
+      "createdAt": "2026-12-20T10:00:00.000Z",
+      "overallScore": 84,
+      "brandConsistencyScore": 88,
+      "consistencyAnalysis": "Messaging aligns across homepage, pricing, and documentation pages.",
+      "topicalDominance": ["ai visibility", "structured schema"],
+      "keywords": ["aeo", "geo audit"],
+      "platformScores": [
+        { "platform": "ChatGPT", "score": 85, "reasoning": "Clear product positioning and schema coverage." }
+      ],
+      "pages": [
+        {
+          "url": "https://example.com/",
+          "title": "Example Home",
+          "pageType": "HOMEPAGE",
+          "aiUnderstanding": "Developer platform for automated visibility auditing.",
+          "aiMissed": "Pricing tiers need explicit comparison markup.",
+          "quoteLikelihood": 80,
+          "recommendations": [
+            {
+              "id": "rec-1",
+              "pageUrl": "https://example.com/",
+              "issue": "Add FAQ schema",
+              "impact": "HIGH",
+              "effort": "LOW",
+              "instruction": "Insert JSON-LD FAQPage block",
+              "aiReasoning": "Improves direct answer extraction",
+              "location": "Head",
+              "status": "OPEN"
+            }
+          ]
+        }
+      ],
+      "searchQueries": [{ "platform": "ChatGPT", "query": "example visibility audit", "intent": "informational" }],
+      "seoAudit": { "implemented": ["Canonical URL", "H1 tag"], "missing": ["FAQPage schema"], "technicalHealth": 90 }
+    }
+  },
+  {
+    "id": "valid-baseline-2",
+    "expectPassAfterRepair": true,
+    "expectHumanReview": false,
+    "report": {
+      "overallScore": 76,
+      "brandConsistencyScore": 79,
+      "consistencyAnalysis": "Docs match homepage terminology with minor pricing ambiguity.",
+      "topicalDominance": ["developer docs"],
+      "keywords": ["api audit"],
+      "platformScores": [
+        { "platform": "Perplexity", "score": 78, "reasoning": "Strong API reference citations." }
+      ],
+      "pages": [
+        {
+          "url": "https://docs.example.com/quickstart",
+          "title": "Quickstart",
+          "pageType": "DOCS",
+          "aiUnderstanding": "Step-by-step SDK setup instructions.",
+          "aiMissed": "Missing latency benchmarks.",
+          "quoteLikelihood": 74,
+          "recommendations": []
+        }
+      ],
+      "searchQueries": [],
+      "seoAudit": { "implemented": ["Meta description"], "missing": [], "technicalHealth": 82 }
+    }
+  },
+  {
+    "id": "valid-baseline-3",
+    "expectPassAfterRepair": true,
+    "expectHumanReview": false,
+    "report": {
+      "createdAt": "2026-12-19T08:30:00.000Z",
+      "overallScore": 91,
+      "brandConsistencyScore": 93,
+      "consistencyAnalysis": "Consistent brand naming and entity markup across core pages.",
+      "topicalDominance": ["enterprise compliance"],
+      "keywords": ["compliance engine"],
+      "platformScores": [
+        { "platform": "Claude", "score": 92, "reasoning": "Concise structured claims and verified headings." }
+      ],
+      "pages": [
+        {
+          "url": "https://acme.io/security",
+          "title": "Security",
+          "pageType": "LEGAL",
+          "aiUnderstanding": "Compliance and encryption controls summary.",
+          "aiMissed": "SOC 2 audit period not specified.",
+          "quoteLikelihood": 89,
+          "recommendations": [
+            {
+              "id": "rec-2",
+              "pageUrl": "https://acme.io/security",
+              "issue": "Specify audit dates",
+              "impact": "MEDIUM",
+              "effort": "LOW",
+              "instruction": "State annual audit window",
+              "aiReasoning": "Improves factual attribution",
+              "location": "Overview section",
+              "status": "OPEN"
+            }
+          ]
+        }
+      ],
+      "searchQueries": [],
+      "seoAudit": { "implemented": ["HTTPS", "Robots.txt"], "missing": ["Security.txt"], "technicalHealth": 95 }
+    }
+  },
+  {
+    "id": "mech-out-of-range-scores",
+    "expectPassAfterRepair": true,
+    "expectHumanReview": false,
+    "report": {
+      "overallScore": 142,
+      "brandConsistencyScore": -12,
+      "consistencyAnalysis": "Product narrative is consistent across landing and docs pages.",
+      "topicalDominance": ["search intelligence", "  search intelligence  ", ""],
+      "keywords": null,
+      "platformScores": [
+        { "platform": "ChatGPT", "score": 115, "reasoning": "High citation share on core queries." }
+      ],
+      "pages": [
+        {
+          "url": "  https://brand.dev/pricing  ",
+          "title": "Pricing",
+          "pageType": "PRICING",
+          "aiUnderstanding": "Transparent tier breakdown for teams.",
+          "aiMissed": "Annual discount rate needs emphasis.",
+          "quoteLikelihood": -5,
+          "recommendations": [
+            {
+              "id": "rec-3",
+              "pageUrl": "https://brand.dev/pricing",
+              "issue": "Highlight annual discount",
+              "impact": "high",
+              "effort": "low",
+              "instruction": "Add 20% annual note",
+              "aiReasoning": "Clarifies pricing comparisons",
+              "location": "Hero table",
+              "status": "open"
+            }
+          ]
+        }
+      ],
+      "searchQueries": [],
+      "seoAudit": { "implemented": ["Title tag", "Title tag"], "missing": [], "technicalHealth": 108 }
+    }
+  },
+  {
+    "id": "mech-missing-containers-and-case",
+    "expectPassAfterRepair": true,
+    "expectHumanReview": false,
+    "report": {
+      "createdAt": "Dec 20, 2026 12:00:00 UTC",
+      "overallScore": 72,
+      "brandConsistencyScore": 80,
+      "consistencyAnalysis": "Consistent terminology across product features and documentation.",
+      "topicalDominance": null,
+      "keywords": ["  geo  ", "", "geo"],
+      "platformScores": [
+        { "platform": "Gemini", "score": 74, "reasoning": "Strong feature coverage in docs." }
+      ],
+      "pages": [
+        {
+          "url": "https://app.example.org/features ",
+          "title": "Features",
+          "pageType": "FEATURES",
+          "aiUnderstanding": "Explains multi-agent orchestration controls.",
+          "aiMissed": "Missing webhook retry limits.",
+          "quoteLikelihood": 76,
+          "recommendations": [
+            {
+              "id": "rec-4",
+              "pageUrl": "https://app.example.org/features",
+              "issue": "Document retry policy",
+              "impact": "medium",
+              "effort": "medium",
+              "instruction": "Add backoff schedule",
+              "aiReasoning": "Helps technical QA retrieval",
+              "location": "Body",
+              "status": "done"
+            }
+          ]
+        }
+      ],
+      "searchQueries": null,
+      "seoAudit": { "implemented": ["OpenGraph"], "missing": null, "technicalHealth": 88 }
+    }
+  },
+  {
+    "id": "mech-negative-technical-health",
+    "expectPassAfterRepair": true,
+    "expectHumanReview": false,
+    "report": {
+      "overallScore": 65,
+      "brandConsistencyScore": 70,
+      "consistencyAnalysis": "Core value proposition appears clearly across homepage and about page.",
+      "topicalDominance": ["workflow reliability"],
+      "keywords": ["audit", "schema", "audit"],
+      "platformScores": [
+        { "platform": "Claude", "score": -8, "reasoning": "Score clipped below zero by upstream parser." }
+      ],
+      "pages": [
+        {
+          "url": "https://workflow.ai/",
+          "title": "Home",
+          "pageType": "HOMEPAGE",
+          "aiUnderstanding": "Automated audit workflows for product teams.",
+          "aiMissed": "No customer logos in hero.",
+          "quoteLikelihood": 120,
+          "recommendations": []
+        }
+      ],
+      "searchQueries": [],
+      "seoAudit": { "implemented": [], "missing": ["Structured data", "Structured data"], "technicalHealth": -20 }
+    }
+  },
+  {
+    "id": "mech-lowercase-enums-and-date",
+    "expectPassAfterRepair": true,
+    "expectHumanReview": false,
+    "report": {
+      "createdAt": "2026-12-18 09:15:00Z",
+      "overallScore": 81,
+      "brandConsistencyScore": 85,
+      "consistencyAnalysis": "Documentation and landing claims align around API latency SLA.",
+      "topicalDominance": ["latency budgets"],
+      "keywords": null,
+      "platformScores": [
+        { "platform": "Perplexity", "score": 82, "reasoning": "Strong technical specificity." }
+      ],
+      "pages": [
+        {
+          "url": " https://latency.io/docs",
+          "title": "Docs",
+          "pageType": "DOCS",
+          "aiUnderstanding": "Details p95 response SLOs and retries.",
+          "aiMissed": "Lacks rate limit headers table.",
+          "quoteLikelihood": 83,
+          "recommendations": [
+            {
+              "id": "rec-5",
+              "pageUrl": "https://latency.io/docs",
+              "issue": "Add rate limit headers",
+              "impact": "HIGH",
+              "effort": "high",
+              "instruction": "List X-RateLimit headers",
+              "aiReasoning": "Completes integration guide",
+              "location": "API limits",
+              "status": "ignored"
+            }
+          ]
+        }
+      ],
+      "searchQueries": [],
+      "seoAudit": { "implemented": ["Sitemap"], "missing": ["FAQ schema"], "technicalHealth": 84 }
+    }
+  },
+  {
+    "id": "human-empty-platforms",
+    "expectPassAfterRepair": false,
+    "expectHumanReview": true,
+    "report": {
+      "overallScore": 70,
+      "brandConsistencyScore": 75,
+      "consistencyAnalysis": "Clear product pages but upstream platform scores failed to populate.",
+      "topicalDominance": ["analytics"],
+      "keywords": ["metrics"],
+      "platformScores": [],
+      "pages": [
+        {
+          "url": "https://metrics.example.com/",
+          "title": "Home",
+          "pageType": "HOMEPAGE",
+          "aiUnderstanding": "Product analytics suite for SaaS apps.",
+          "aiMissed": "Lacks case studies.",
+          "quoteLikelihood": 72,
+          "recommendations": []
+        }
+      ],
+      "searchQueries": [],
+      "seoAudit": { "implemented": ["Canonical"], "missing": [], "technicalHealth": 80 }
+    }
+  },
+  {
+    "id": "human-missing-narrative-and-pages",
+    "expectPassAfterRepair": false,
+    "expectHumanReview": true,
+    "report": {
+      "overallScore": 60,
+      "brandConsistencyScore": 62,
+      "consistencyAnalysis": "",
+      "topicalDominance": [],
+      "keywords": [],
+      "platformScores": [
+        { "platform": "ChatGPT", "score": 60, "reasoning": "Partial visibility due to thin crawl." }
+      ],
+      "pages": [],
+      "searchQueries": [],
+      "seoAudit": { "implemented": [], "missing": [], "technicalHealth": 50 }
+    }
+  },
+  {
+    "id": "human-empty-reasoning-and-bad-page-url",
+    "expectPassAfterRepair": false,
+    "expectHumanReview": true,
+    "report": {
+      "overallScore": 130,
+      "brandConsistencyScore": 74,
+      "consistencyAnalysis": "",
+      "topicalDominance": ["observability"],
+      "keywords": null,
+      "platformScores": [
+        { "platform": "Gemini", "score": 70, "reasoning": "   " }
+      ],
+      "pages": [
+        {
+          "url": "not-a-valid-url",
+          "title": "Broken",
+          "pageType": "OTHER",
+          "aiUnderstanding": "",
+          "aiMissed": "Invalid crawl URI.",
+          "quoteLikelihood": 40,
+          "recommendations": []
+        }
+      ],
+      "searchQueries": [],
+      "seoAudit": { "implemented": [], "missing": [], "technicalHealth": 60 }
+    }
+  }
+]

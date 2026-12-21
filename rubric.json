@@ -1,0 +1,49 @@
+{
+  "version": "1.0.0",
+  "threshold": 80,
+  "maxRounds": 3,
+  "checks": [
+    {
+      "id": "score_bounds",
+      "weight": 20,
+      "threshold": 100,
+      "repairable": true,
+      "description": "All numeric scores (overallScore, brandConsistencyScore, technicalHealth, platformScores, quoteLikelihood) are finite and within 0..100"
+    },
+    {
+      "id": "required_containers",
+      "weight": 15,
+      "threshold": 100,
+      "repairable": true,
+      "description": "Required array containers exist and string lists are trimmed and deduplicated"
+    },
+    {
+      "id": "enum_and_format",
+      "weight": 10,
+      "threshold": 100,
+      "repairable": true,
+      "description": "Recommendation enums match uppercase literals, URLs are trimmed, and optional createdAt is ISO-8601"
+    },
+    {
+      "id": "platform_coverage",
+      "weight": 25,
+      "threshold": 1,
+      "repairable": false,
+      "description": "At least one platformScore entry exists with non-empty reasoning"
+    },
+    {
+      "id": "page_findings_present",
+      "weight": 15,
+      "threshold": 1,
+      "repairable": false,
+      "description": "At least one audited page exists with valid HTTP(S) URL and non-empty aiUnderstanding"
+    },
+    {
+      "id": "narrative_consistency",
+      "weight": 15,
+      "threshold": 1,
+      "repairable": false,
+      "description": "Non-empty consistencyAnalysis and at least one seoAudit implemented or missing finding"
+    }
+  ]
+}
