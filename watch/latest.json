@@ -1,5 +1,5 @@
 {
-  "checked_on": "2026-12-21",
+  "checked_on": "2026-12-22",
   "sources": {
     "https://oag.ca.gov/privacy/ccpa": {
       "country": "us",
@@ -7,9 +7,9 @@
         "US-CCPA-NOTICE-COLLECTION",
         "US-CCPA-RIGHT-TO-KNOW"
       ],
-      "content_sha256": "514ae32a0cc67f70594509495d8a74d74db229399997da7857cdb697de4c16d2",
-      "last_changed_on": "2026-12-09",
-      "last_checked_on": "2026-12-21",
+      "content_sha256": "41467722736780c7c4fd68174965a085d9534c90884bf38446ed8f74f1afa6a3",
+      "last_changed_on": "2026-12-22",
+      "last_checked_on": "2026-12-22",
       "status": "ok",
       "lines": [
         "California Consumer Privacy Act (CCPA) | State of California - Department of Justice - Office of the Attorney General",
@@ -271,7 +271,7 @@
       ],
       "content_sha256": "a5038714df1bb0349d893cd1e45edcbbb141a5546e8c53185ce8af77241bd496",
       "last_changed_on": "2026-12-01",
-      "last_checked_on": "2026-12-21",
+      "last_checked_on": "2026-12-22",
       "status": "error",
       "error": "URLError: <urlopen error timed out>",
       "lines": [
@@ -320,7 +320,7 @@
       ],
       "content_sha256": "b3d77aff402ffb1bde6a9162e2f3dec1ad520ecd92a50fe44379e48abfe9214a",
       "last_changed_on": "2026-12-01",
-      "last_checked_on": "2026-12-21",
+      "last_checked_on": "2026-12-22",
       "status": "error",
       "error": "URLError: <urlopen error timed out>",
       "lines": [
@@ -349,7 +349,7 @@
       ],
       "content_sha256": "b83c4cbbe3455779b59e80761413130cfca59e23e5d75ffd976745bb7f742655",
       "last_changed_on": "2026-12-01",
-      "last_checked_on": "2026-12-21",
+      "last_checked_on": "2026-12-22",
       "status": "error",
       "error": "URLError: <urlopen error timed out>",
       "lines": [
@@ -375,7 +375,7 @@
       ],
       "content_sha256": "c9e9612fb29cd421014215bbb69e9b2b6a351c62c76e0a723a0268c7d56a906f",
       "last_changed_on": "2026-12-16",
-      "last_checked_on": "2026-12-21",
+      "last_checked_on": "2026-12-22",
       "status": "ok",
       "lines": [
         "Regels voor bedrijfscorrespondentie | Ondernemersplein",
@@ -505,7 +505,7 @@
       ],
       "content_sha256": "075ec318732b6f79df0fcb9d93aeef979c12c0d2f1da8c2e123445274b9220f7",
       "last_changed_on": "2026-12-16",
-      "last_checked_on": "2026-12-21",
+      "last_checked_on": "2026-12-22",
       "status": "ok",
       "lines": [
         "Cookies | Autoriteit Persoonsgegevens",
@@ -659,7 +659,7 @@
       ],
       "content_sha256": "5ab65ad2341c375831fc26293ff27b86f40e06f48410acf4be25d479fea118ef",
       "last_changed_on": "2026-12-16",
-      "last_checked_on": "2026-12-21",
+      "last_checked_on": "2026-12-22",
       "status": "ok",
       "lines": [
         "Zo meldt u een datalek | Autoriteit Persoonsgegevens",
@@ -865,7 +865,7 @@
       ],
       "content_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
       "last_changed_on": "2026-12-15",
-      "last_checked_on": "2026-12-21",
+      "last_checked_on": "2026-12-22",
       "status": "ok",
       "lines": []
     },
@@ -874,9 +874,9 @@
       "rule_ids": [
         "SG-IRAS-GST-PRICE-DISPLAY"
       ],
-      "content_sha256": "19d06e00cab716c124f001ffd63bfd4df968b4361d5ca20b57adc478275ff7b1",
-      "last_changed_on": "2026-12-21",
-      "last_checked_on": "2026-12-21",
+      "content_sha256": "3e485d5d6e0c4feb808e0f442b6cbbd14f2227e5f060f41f9346dfb14752b966",
+      "last_changed_on": "2026-12-22",
+      "last_checked_on": "2026-12-22",
       "status": "ok",
       "lines": [
         "IRAS | Displaying and quoting prices",
@@ -1138,7 +1138,7 @@
       ],
       "content_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
       "last_changed_on": "2026-12-15",
-      "last_checked_on": "2026-12-21",
+      "last_checked_on": "2026-12-22",
       "status": "ok",
       "lines": []
     },
@@ -1149,7 +1149,7 @@
       ],
       "content_sha256": "3a797865f97508a555ee47fa666c5aa40e609bdc0079ced6490a089019eb132a",
       "last_changed_on": "2026-12-05",
-      "last_checked_on": "2026-12-21",
+      "last_checked_on": "2026-12-22",
       "status": "ok",
       "lines": [
         "Running a limited company: your responsibilities: Signs, stationery and promotional material - GOV.UK",
@@ -1308,7 +1308,7 @@
       ],
       "content_sha256": "0bcc33f25ecb019278809debb43ddd0e313de33e1ecc721559bce6385ccf695c",
       "last_changed_on": "2026-12-12",
-      "last_checked_on": "2026-12-21",
+      "last_checked_on": "2026-12-22",
       "status": "error",
       "error": "HTTPError: HTTP Error 403: Forbidden",
       "lines": [
@@ -1510,7 +1510,7 @@
       ],
       "content_sha256": "0d85dc070e0e8811cfcb092a9ec0595c54b907da26a43874d540e303743f41bb",
       "last_changed_on": "2026-12-12",
-      "last_checked_on": "2026-12-21",
+      "last_checked_on": "2026-12-22",
       "status": "error",
       "error": "HTTPError: HTTP Error 403: Forbidden",
       "lines": [
@@ -1630,7 +1630,7 @@
       ],
       "content_sha256": null,
       "last_changed_on": "2026-12-07",
-      "last_checked_on": "2026-12-21",
+      "last_checked_on": "2026-12-22",
       "status": "error",
       "error": "HTTPError: HTTP Error 403: Forbidden",
       "lines": []
@@ -1642,7 +1642,7 @@
       ],
       "content_sha256": "1b51a13f0d83846236dd566147102142723db13df6318109a968ea7e589fbda4",
       "last_changed_on": "2026-12-07",
-      "last_checked_on": "2026-12-21",
+      "last_checked_on": "2026-12-22",
       "status": "ok",
       "lines": [
         "%PDF-1.5",
