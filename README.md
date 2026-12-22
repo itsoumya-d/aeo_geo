@@ -333,5 +333,14 @@ Measured across [`eval/verify_repair_cases.json`](./eval/verify_repair_cases.jso
 
 Limits: repairs only structural, formatting, and bounds violations offline; missing AI platform scores, missing page URLs, and blank `consistencyAnalysis` narratives are left untouched in `humanReviewItems`.
 
+## Customer Engagement Signal Validator & Scorer (`services/engagementSignalService.ts`)
+
+After this, engineers can validate unit-tagged customer engagement telemetry and score retention/expansion risk deterministically with `npx vitest run services/engagementSignalService.test.ts`.
+
+- **Explicit units required:** `activation_rate` / `weekly_active_ratio` (`pct`, `0..100`), `feature_breadth` / `ticket_backlog` (`count`, `>= 0`), `mrr_delta` (`usd`), `days_to_renewal` (`days`, `>= 0`), `session_duration` (`seconds`, `>= 0`).
+- **Measured bad-input refusal (`runEngagementSignalBenchmark`):** naive permissive scorer refuses **0 / 8** malformed inputs -> strict `validateEngagementSignal` refuses **8 / 8** with typed `EngagementSignalError` (`EMPTY_INPUT`, `INVALID_METRIC`, `INVALID_UNIT`, `NON_FINITE`, `OUT_OF_RANGE`, `NEGATIVE_VALUE`, `FUTURE_TIMESTAMP`).
+- **Run:** `npx vitest run services/engagementSignalService.test.ts` (`7 / 7` tests passing).
+- **Limits:** scores deterministic weighted snapshots in memory without connecting directly to live billing or CRM APIs; stale signals are reported in `staleSignals` rather than dropped silently.
+
 This project is licensed under the [MIT License](./LICENSE). Dependency licenses and any applicable third-party notices remain separate.
 
