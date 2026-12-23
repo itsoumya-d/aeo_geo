@@ -1,0 +1,34 @@
+{
+  "date": "2026-12-23",
+  "country": "nl",
+  "changes": [
+    {
+      "source_url": "https://www.autoriteitpersoonsgegevens.nl/en/themes/internet-and-smart-devices/cookies",
+      "rule_ids": [
+        "NL-TW-11-7A-COOKIES"
+      ],
+      "old_hash": "075ec318732b6f79df0fcb9d93aeef979c12c0d2f1da8c2e123445274b9220f7",
+      "new_hash": "7f073eba0004f95629551399eaa7da336b72b211eb165fb6d27e7c8720e77044",
+      "changed_lines": [
+        "-This page was last edited on",
+        "-15 December 2026",
+        "+This page was last edited on 15 December 2026"
+      ]
+    },
+    {
+      "source_url": "https://www.autoriteitpersoonsgegevens.nl/themas/beveiliging/datalekken/zo-meldt-u-een-datalek",
+      "rule_ids": [
+        "NL-AVG-33-DATALEK-72H"
+      ],
+      "old_hash": "5ab65ad2341c375831fc26293ff27b86f40e06f48410acf4be25d479fea118ef",
+      "new_hash": "0934bdb35a8d0ea1199457f8d96ca27b745c31456292207122ce3bab64fed562",
+      "changed_lines": [
+        "+Datalek voorkomen en voorbereid zijn",
+        "-Datalek voorkomen en voorbereid zijn",
+        "-Deze pagina is bijgewerkt op",
+        "-22 juli 2026",
+        "+Deze pagina is bijgewerkt op 22 juli 2026"
+      ]
+    }
+  ]
+}
