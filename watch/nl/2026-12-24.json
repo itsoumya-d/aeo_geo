@@ -1,0 +1,20 @@
+{
+  "date": "2026-12-24",
+  "country": "nl",
+  "changes": [
+    {
+      "source_url": "https://www.autoriteitpersoonsgegevens.nl/en/themes/internet-and-smart-devices/cookies",
+      "rule_ids": [
+        "NL-TW-11-7A-COOKIES"
+      ],
+      "old_hash": "7f073eba0004f95629551399eaa7da336b72b211eb165fb6d27e7c8720e77044",
+      "new_hash": "d2779a4f8f05215f35be5c92199cba6f9f245b3cd5d18b4d6d7e2c35c9f6178a",
+      "changed_lines": [
+        "+Consent or pay",
+        "+The AP considers \u2018consent or pay\u2019 models to be undesirable. However, such models are not prohibited by definition. You can read about what your organisation needs to bear in mind on the \u2018Consent or pay\u2019 page.",
+        "-This page was last edited on 15 December 2026",
+        "+This page was last edited on 24 December 2026"
+      ]
+    }
+  ]
+}

@@ -1,5 +1,5 @@
 {
-  "checked_on": "2026-12-23",
+  "checked_on": "2026-12-24",
   "sources": {
     "https://oag.ca.gov/privacy/ccpa": {
       "country": "us",
@@ -9,7 +9,7 @@
       ],
       "content_sha256": "41467722736780c7c4fd68174965a085d9534c90884bf38446ed8f74f1afa6a3",
       "last_changed_on": "2026-12-22",
-      "last_checked_on": "2026-12-23",
+      "last_checked_on": "2026-12-24",
       "status": "ok",
       "lines": [
         "California Consumer Privacy Act (CCPA) | State of California - Department of Justice - Office of the Attorney General",
@@ -271,7 +271,7 @@
       ],
       "content_sha256": "a5038714df1bb0349d893cd1e45edcbbb141a5546e8c53185ce8af77241bd496",
       "last_changed_on": "2026-12-01",
-      "last_checked_on": "2026-12-23",
+      "last_checked_on": "2026-12-24",
       "status": "error",
       "error": "URLError: <urlopen error timed out>",
       "lines": [
@@ -320,7 +320,7 @@
       ],
       "content_sha256": "b3d77aff402ffb1bde6a9162e2f3dec1ad520ecd92a50fe44379e48abfe9214a",
       "last_changed_on": "2026-12-01",
-      "last_checked_on": "2026-12-23",
+      "last_checked_on": "2026-12-24",
       "status": "error",
       "error": "URLError: <urlopen error timed out>",
       "lines": [
@@ -349,7 +349,7 @@
       ],
       "content_sha256": "b83c4cbbe3455779b59e80761413130cfca59e23e5d75ffd976745bb7f742655",
       "last_changed_on": "2026-12-01",
-      "last_checked_on": "2026-12-23",
+      "last_checked_on": "2026-12-24",
       "status": "error",
       "error": "URLError: <urlopen error timed out>",
       "lines": [
@@ -375,7 +375,7 @@
       ],
       "content_sha256": "c9e9612fb29cd421014215bbb69e9b2b6a351c62c76e0a723a0268c7d56a906f",
       "last_changed_on": "2026-12-16",
-      "last_checked_on": "2026-12-23",
+      "last_checked_on": "2026-12-24",
       "status": "ok",
       "lines": [
         "Regels voor bedrijfscorrespondentie | Ondernemersplein",
@@ -503,9 +503,9 @@
       "rule_ids": [
         "NL-TW-11-7A-COOKIES"
       ],
-      "content_sha256": "7f073eba0004f95629551399eaa7da336b72b211eb165fb6d27e7c8720e77044",
-      "last_changed_on": "2026-12-23",
-      "last_checked_on": "2026-12-23",
+      "content_sha256": "d2779a4f8f05215f35be5c92199cba6f9f245b3cd5d18b4d6d7e2c35c9f6178a",
+      "last_changed_on": "2026-12-24",
+      "last_checked_on": "2026-12-24",
       "status": "ok",
       "lines": [
         "Cookies | Autoriteit Persoonsgegevens",
@@ -574,6 +574,8 @@
         "Tracking cookies track your internet behaviour. Tracking cookies collect data on how you use a website or app. Such as what you click on, how long you visit certain pages, and what topics you find interesting. This does not only happen on one website but also on other websites and apps that you visit and use. Tracking cookies can therefore track you across multiple websites and apps.",
         "By mapping your behaviour across multiple websites and apps, tracking cookies can create profiles of you. For example, regarding your interests, political preference and family situation. Advertising companies use this information to show you targeted advertisements. Often, these activities involve the processing of your personal data.",
         "For more information about tracking cookies and the rules for their use, see the page on Tracking cookies.",
+        "Consent or pay",
+        "The AP considers \u2018consent or pay\u2019 models to be undesirable. However, such models are not prohibited by definition. You can read about what your organisation needs to bear in mind on the \u2018Consent or pay\u2019 page.",
         "Consent",
         "Other cookies, such as tracking cookies, have consequences for your privacy. That is why you must give the website or app consent for placing these type of cookies. The website or app must also clearly inform you about the processing of personal data and the purpose of the processing, how this is done, and what happens to the information. Read more about this on the page Privacy risks of cookies.",
         "More about this topic",
@@ -632,7 +634,7 @@
         "Your smartphone or tablet contains a lot of personal information about you. Apps on your smartphone or tablet collect these data or often have access to these data.",
         "Go to subject",
         "Bekijk alle thema's",
-        "This page was last edited on 15 December 2026",
+        "This page was last edited on 24 December 2026",
         ".",
         "Actieknoppen",
         "Report data breach",
@@ -658,7 +660,7 @@
       ],
       "content_sha256": "0934bdb35a8d0ea1199457f8d96ca27b745c31456292207122ce3bab64fed562",
       "last_changed_on": "2026-12-23",
-      "last_checked_on": "2026-12-23",
+      "last_checked_on": "2026-12-24",
       "status": "ok",
       "lines": [
         "Zo meldt u een datalek | Autoriteit Persoonsgegevens",
@@ -863,7 +865,7 @@
       ],
       "content_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
       "last_changed_on": "2026-12-15",
-      "last_checked_on": "2026-12-23",
+      "last_checked_on": "2026-12-24",
       "status": "ok",
       "lines": []
     },
@@ -872,9 +874,9 @@
       "rule_ids": [
         "SG-IRAS-GST-PRICE-DISPLAY"
       ],
-      "content_sha256": "6e87f2852717a194cf4b5e592a0afcbdbe618482a50550d2b564deaf82909a32",
-      "last_changed_on": "2026-12-23",
-      "last_checked_on": "2026-12-23",
+      "content_sha256": "ff62f2eb641166ace0ba40ffadd00cdc92debbb47142592525708551033cce25",
+      "last_changed_on": "2026-12-24",
+      "last_checked_on": "2026-12-24",
       "status": "ok",
       "lines": [
         "IRAS | Displaying and quoting prices",
@@ -1136,7 +1138,7 @@
       ],
       "content_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
       "last_changed_on": "2026-12-15",
-      "last_checked_on": "2026-12-23",
+      "last_checked_on": "2026-12-24",
       "status": "ok",
       "lines": []
     },
@@ -1147,7 +1149,7 @@
       ],
       "content_sha256": "3a797865f97508a555ee47fa666c5aa40e609bdc0079ced6490a089019eb132a",
       "last_changed_on": "2026-12-05",
-      "last_checked_on": "2026-12-23",
+      "last_checked_on": "2026-12-24",
       "status": "ok",
       "lines": [
         "Running a limited company: your responsibilities: Signs, stationery and promotional material - GOV.UK",
@@ -1306,7 +1308,7 @@
       ],
       "content_sha256": "0bcc33f25ecb019278809debb43ddd0e313de33e1ecc721559bce6385ccf695c",
       "last_changed_on": "2026-12-12",
-      "last_checked_on": "2026-12-23",
+      "last_checked_on": "2026-12-24",
       "status": "error",
       "error": "HTTPError: HTTP Error 403: Forbidden",
       "lines": [
@@ -1508,7 +1510,7 @@
       ],
       "content_sha256": "0d85dc070e0e8811cfcb092a9ec0595c54b907da26a43874d540e303743f41bb",
       "last_changed_on": "2026-12-12",
-      "last_checked_on": "2026-12-23",
+      "last_checked_on": "2026-12-24",
       "status": "error",
       "error": "HTTPError: HTTP Error 403: Forbidden",
       "lines": [
@@ -1628,7 +1630,7 @@
       ],
       "content_sha256": null,
       "last_changed_on": "2026-12-07",
-      "last_checked_on": "2026-12-23",
+      "last_checked_on": "2026-12-24",
       "status": "error",
       "error": "HTTPError: HTTP Error 403: Forbidden",
       "lines": []
@@ -1640,7 +1642,7 @@
       ],
       "content_sha256": "1b51a13f0d83846236dd566147102142723db13df6318109a968ea7e589fbda4",
       "last_changed_on": "2026-12-07",
-      "last_checked_on": "2026-12-23",
+      "last_checked_on": "2026-12-24",
       "status": "ok",
       "lines": [
         "%PDF-1.5",
