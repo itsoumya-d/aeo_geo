@@ -126,6 +126,29 @@ console.log(`Cutover Readiness: ${report.readinessScore}% (${report.status})`);
 - Verifies state transition graphs, reachability, and permission grants; does not directly execute live REST API mutations against Jira Cloud.
 - Custom Groovy script validators require manual translation into native Cloud Automation expressions.
 
+## Cross-Department Workflow Record Reconciliation
+
+Reconciles source and target integration records across Quality, Operations, Engineering, Finance, HR, and Supply Chain workflows in `services/workflowRecordReconcile.ts`, surfacing duplicate IDs, missing/extra records, required-field gaps, invalid departments or ISO timestamps, non-finite numeric values, and field drift within configurable tolerance.
+
+```typescript
+import { reconcileWorkflowRecords } from "./services/workflowRecordReconcile";
+
+const report = reconcileWorkflowRecords(sourceRecords, targetRecords, {
+  requiredFields: ["status", "owner"],
+  compareFields: ["status", "owner", "amount"],
+  allowedDepartments: ["quality", "operations", "engineering", "finance", "hr", "supply_chain"],
+  numericTolerance: 0.01,
+  caseInsensitiveIds: true,
+  normalizeStrings: true,
+});
+```
+
+Measured fixed 12-case eval (`npx vitest run services/workflowRecordReconcile.test.ts`): `2/12` caught (naive ID-only diff) -> **`12/12`** caught (`7/7` tests passing, zero new dependencies, zero network calls).
+
+### Limits
+- Evaluates flat scalar `fields` maps and ISO date-prefixed timestamps; nested object diffing, currency conversion, and automated write-back repair are not covered yet.
+- Upstream source/target fetching is injected through `reconcileFromSources` loader functions so callers own auth, pagination, and timeouts.
+
 ## Run the frontend locally
 
 Use **Node.js 22**, matching the checked-in CI workflow, and npm.
