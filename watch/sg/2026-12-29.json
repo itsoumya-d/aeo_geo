@@ -1,0 +1,56 @@
+{
+  "date": "2026-12-29",
+  "country": "sg",
+  "changes": [
+    {
+      "source_url": "https://www.iras.gov.sg/taxes/goods-services-tax-(gst)/basics-of-gst/invoicing-price-display-and-record-keeping/displaying-and-quoting-prices",
+      "rule_ids": [
+        "SG-IRAS-GST-PRICE-DISPLAY"
+      ],
+      "old_hash": "5c9d6aeefd000ce9c2cdd4bb78e05f81cb96a00b3d63ef4c324fe7830941dce4",
+      "new_hash": "e5a4d7b6cf268206b5961823f94b4b5cd6bcbc084a9df9f53bed4eb8161b2711",
+      "changed_lines": [
+        "-After Filing Form C-S/ Form C-S (Lite)/ Form C",
+        "+After filing Form C-S/ Form C-S (Lite)/ Form C",
+        "+Property Buyers",
+        "+Go to next level",
+        "+Property Buyers",
+        "+Property Buyers",
+        "+Buying HDB Flats",
+        "+Buying Private Residential Properties",
+        "+Buying Vacant Land or Development Sites",
+        "+Buying Other Types of Properties",
+        "+Property Professionals",
+        "+Go to next level",
+        "+Property Professionals",
+        "+Property Professionals",
+        "+Real Estate/Housing Agents",
+        "+Appraisers/Valuer",
+        "+Developer",
+        "+Architects",
+        "+Lawyer/Legal Professional",
+        "+Other Services",
+        "+Go to next level",
+        "+Other Services",
+        "+Other Services",
+        "+Check Outstanding Property Tax",
+        "+Change Mailing Address",
+        "+Interactive Property Tax Calculators",
+        "+Check Rental Transactions from other Government Agencies",
+        "+Tax Compliance",
+        "+Go to next level",
+        "+Tax Compliance",
+        "+Tax Compliance",
+        "+Property Tax Audits by IRAS",
+        "+Tax Evasion or Fraud",
+        "+Update IRAS to Avoid Penalties",
+        "+Goods & Services Tax (GST)",
+        "+Goods & Services Tax (GST)",
+        "+Goods & Services Tax (GST)",
+        "+Basics of GST",
+        "+Go to next level",
+        "+Basics of GST"
+      ]
+    }
+  ]
+}
