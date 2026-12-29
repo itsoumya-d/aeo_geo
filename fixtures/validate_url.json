@@ -1,0 +1,160 @@
+{
+  "unit": "validate_url",
+  "source": "utils/validation.ts:validateUrl",
+  "cases": [
+    {
+      "name": "https_domain",
+      "args": [
+        "https://example.com"
+      ],
+      "expected": {
+        "isValid": true
+      }
+    },
+    {
+      "name": "http_with_path_and_query",
+      "args": [
+        "http://sub.example.co.nz/docs?a=1#top"
+      ],
+      "expected": {
+        "isValid": true
+      }
+    },
+    {
+      "name": "bare_domain_normalized",
+      "args": [
+        "example.com"
+      ],
+      "expected": {
+        "isValid": true
+      }
+    },
+    {
+      "name": "uppercase_domain_with_trailing_slash",
+      "args": [
+        "  HTTPS://WWW.EXAMPLE.COM/  "
+      ],
+      "expected": {
+        "isValid": false,
+        "error": "Domain must include a TLD (e.g., .com)"
+      }
+    },
+    {
+      "name": "valid_domain_with_port",
+      "args": [
+        "https://api.example.com:8443/v1"
+      ],
+      "expected": {
+        "isValid": true
+      }
+    },
+    {
+      "name": "valid_ip_like_hostname_with_letters",
+      "args": [
+        "https://v1.2.example.org"
+      ],
+      "expected": {
+        "isValid": true
+      }
+    },
+    {
+      "name": "empty_string",
+      "args": [
+        ""
+      ],
+      "expected": {
+        "isValid": false,
+        "error": "URL is required"
+      }
+    },
+    {
+      "name": "empty_whitespace_only",
+      "args": [
+        "   \t\n  "
+      ],
+      "expected": {
+        "isValid": false,
+        "error": "URL is required"
+      }
+    },
+    {
+      "name": "zero_ipv4_address",
+      "args": [
+        "http://0.0.0.0"
+      ],
+      "expected": {
+        "isValid": false,
+        "error": "Local URLs are not supported"
+      }
+    },
+    {
+      "name": "limit_single_char_host",
+      "args": [
+        "http://a"
+      ],
+      "expected": {
+        "isValid": false,
+        "error": "Invalid domain name"
+      }
+    },
+    {
+      "name": "invalid_no_tld_localhost",
+      "args": [
+        "http://localhost:3000"
+      ],
+      "expected": {
+        "isValid": false,
+        "error": "Domain must include a TLD (e.g., .com)"
+      }
+    },
+    {
+      "name": "invalid_ipv4_local",
+      "args": [
+        "https://127.0.0.1/status"
+      ],
+      "expected": {
+        "isValid": false,
+        "error": "Local URLs are not supported"
+      }
+    },
+    {
+      "name": "invalid_space_in_host",
+      "args": [
+        "https://exa mple.com"
+      ],
+      "expected": {
+        "isValid": false,
+        "error": "Invalid URL format"
+      }
+    },
+    {
+      "name": "invalid_bad_port",
+      "args": [
+        "https://example.com:99999"
+      ],
+      "expected": {
+        "isValid": false,
+        "error": "Invalid URL format"
+      }
+    },
+    {
+      "name": "unicode_domain_rejected_or_accepted",
+      "args": [
+        "https://exämple.com"
+      ],
+      "expected": {
+        "isValid": true
+      }
+    },
+    {
+      "name": "duplicate_scheme_prefix",
+      "args": [
+        "ftp://example.com"
+      ],
+      "expected": {
+        "isValid": false,
+        "error": "Domain must include a TLD (e.g., .com)"
+      }
+    }
+  ]
+}

@@ -367,3 +367,12 @@ After this, engineers can validate unit-tagged customer engagement telemetry and
 
 This project is licensed under the [MIT License](./LICENSE). Dependency licenses and any applicable third-party notices remain separate.
 
+## Native core (Rust)
+
+`rust/validate_url` is the Rust version of `validateUrl` in `utils/validation.ts`. It normalizes and validates HTTP(S) URLs with typed errors, zero external dependencies, and `#![forbid(unsafe_code)]`.
+
+Why native: It runs without a Node or Python runtime, keeps zero `unwrap`/`expect`/`panic` calls, and rejects invalid ports and malformed authorities explicitly.
+
+Run its tests: `cd rust && cargo test --all`
+
+Parity: the Rust code and the original give the same answer on all 16 cases of `fixtures/validate_url.json`, which `scripts/native_fixtures.mjs` writes by running the original.
