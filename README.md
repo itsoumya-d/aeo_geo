@@ -376,3 +376,15 @@ Why native: It runs without a Node or Python runtime, keeps zero `unwrap`/`expec
 Run its tests: `cd rust && cargo test --all`
 
 Parity: the Rust code and the original give the same answer on all 16 cases of `fixtures/validate_url.json`, which `scripts/native_fixtures.mjs` writes by running the original.
+
+## Use it from an agent
+
+```bash
+git clone https://github.com/itsoumya-d/aeo_geo.git && cd aeo_geo
+npm ci --ignore-scripts
+mkdir -p ~/.claude/skills ~/.agents/skills && cp -r skills/aeo-geo-operator ~/.claude/skills/ && cp -r skills/aeo-geo-operator ~/.agents/skills/
+```
+
+First prompt to give the agent: `Run the aeo-geo-operator skill: type-check, verify rubric repair and country packs, run the offline source-watch fixtures, build, and ask me for approval before refreshing watch/ from live URLs.`
+
+Measured via `npx vitest run services/agentSkill.test.ts`: `0 / 6` runnable skill checks before (`skills/aeo-geo-operator/SKILL.md` absent) -> `6 / 6` passing after. Limits: live `scripts/watch.py` refreshes require explicit human approval and never edit `packs/*/rules.json` automatically.
