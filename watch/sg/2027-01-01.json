@@ -1,0 +1,56 @@
+{
+  "date": "2027-01-01",
+  "country": "sg",
+  "changes": [
+    {
+      "source_url": "https://www.iras.gov.sg/taxes/goods-services-tax-(gst)/basics-of-gst/invoicing-price-display-and-record-keeping/displaying-and-quoting-prices",
+      "rule_ids": [
+        "SG-IRAS-GST-PRICE-DISPLAY"
+      ],
+      "old_hash": "e2b9ccc18a905ef6701224943902f53c38f3a5a248e4804976b04459c5a20e6d",
+      "new_hash": "c0f27d2d51544bb980e4262ba061cb59eab39124a869f201e04a9f64f96a3c15",
+      "changed_lines": [
+        "+Property Buyers",
+        "+Buying HDB Flats",
+        "+Buying Private Residential Properties",
+        "+Buying Vacant Land or Development Sites",
+        "+Buying Other Types of Properties",
+        "+Property Professionals",
+        "+Go to next level",
+        "+Property Professionals",
+        "+Property Professionals",
+        "+Real Estate/Housing Agents",
+        "+Appraisers/Valuer",
+        "+Developer",
+        "+Architects",
+        "+Lawyer/Legal Professional",
+        "+Other Services",
+        "+Go to next level",
+        "+Other Services",
+        "+Other Services",
+        "+Check Outstanding Property Tax",
+        "+Change Mailing Address",
+        "+Interactive Property Tax Calculators",
+        "+Check Rental Transactions from other Government Agencies",
+        "+Tax Compliance",
+        "+Go to next level",
+        "+Tax Compliance",
+        "+Tax Compliance",
+        "+Property Tax Audits by IRAS",
+        "+Tax Evasion or Fraud",
+        "+Update IRAS to Avoid Penalties",
+        "+Goods & Services Tax (GST)",
+        "+Goods & Services Tax (GST)",
+        "+Goods & Services Tax (GST)",
+        "+Basics of GST",
+        "+Go to next level",
+        "+Basics of GST",
+        "+Basics of GST",
+        "+Goods and Services Tax (GST): What It Is and How It Works",
+        "+Current GST Rates",
+        "+Responsibilities of a GST-registered Business",
+        "+Invoicing, Price Display and Record Keeping"
+      ]
+    }
+  ]
+}
