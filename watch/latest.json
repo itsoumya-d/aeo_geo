@@ -1,5 +1,5 @@
 {
-  "checked_on": "2027-01-01",
+  "checked_on": "2027-01-02",
   "sources": {
     "https://oag.ca.gov/privacy/ccpa": {
       "country": "us",
@@ -9,7 +9,7 @@
       ],
       "content_sha256": "b90c490d9061a24dd6045944779e8ede8d5eaafcf9cdd2d11d17c3e7ca7908d6",
       "last_changed_on": "2027-01-01",
-      "last_checked_on": "2027-01-01",
+      "last_checked_on": "2027-01-02",
       "status": "ok",
       "lines": [
         "California Consumer Privacy Act (CCPA) | State of California - Department of Justice - Office of the Attorney General",
@@ -271,7 +271,7 @@
       ],
       "content_sha256": "a5038714df1bb0349d893cd1e45edcbbb141a5546e8c53185ce8af77241bd496",
       "last_changed_on": "2026-12-01",
-      "last_checked_on": "2027-01-01",
+      "last_checked_on": "2027-01-02",
       "status": "error",
       "error": "URLError: <urlopen error timed out>",
       "lines": [
@@ -320,7 +320,7 @@
       ],
       "content_sha256": "b3d77aff402ffb1bde6a9162e2f3dec1ad520ecd92a50fe44379e48abfe9214a",
       "last_changed_on": "2026-12-01",
-      "last_checked_on": "2027-01-01",
+      "last_checked_on": "2027-01-02",
       "status": "error",
       "error": "URLError: <urlopen error timed out>",
       "lines": [
@@ -349,7 +349,7 @@
       ],
       "content_sha256": "b83c4cbbe3455779b59e80761413130cfca59e23e5d75ffd976745bb7f742655",
       "last_changed_on": "2026-12-01",
-      "last_checked_on": "2027-01-01",
+      "last_checked_on": "2027-01-02",
       "status": "error",
       "error": "URLError: <urlopen error timed out>",
       "lines": [
@@ -375,7 +375,7 @@
       ],
       "content_sha256": "c9e9612fb29cd421014215bbb69e9b2b6a351c62c76e0a723a0268c7d56a906f",
       "last_changed_on": "2026-12-16",
-      "last_checked_on": "2027-01-01",
+      "last_checked_on": "2027-01-02",
       "status": "ok",
       "lines": [
         "Regels voor bedrijfscorrespondentie | Ondernemersplein",
@@ -505,7 +505,7 @@
       ],
       "content_sha256": "546e07e943976fabefb303057f68edbff3cfb0fa43bda4e4ab17c2274ed03b62",
       "last_changed_on": "2026-12-29",
-      "last_checked_on": "2027-01-01",
+      "last_checked_on": "2027-01-02",
       "status": "ok",
       "lines": [
         "Cookies | Autoriteit Persoonsgegevens",
@@ -661,7 +661,7 @@
       ],
       "content_sha256": "0934bdb35a8d0ea1199457f8d96ca27b745c31456292207122ce3bab64fed562",
       "last_changed_on": "2026-12-23",
-      "last_checked_on": "2027-01-01",
+      "last_checked_on": "2027-01-02",
       "status": "ok",
       "lines": [
         "Zo meldt u een datalek | Autoriteit Persoonsgegevens",
@@ -866,7 +866,7 @@
       ],
       "content_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
       "last_changed_on": "2026-12-15",
-      "last_checked_on": "2027-01-01",
+      "last_checked_on": "2027-01-02",
       "status": "ok",
       "lines": []
     },
@@ -877,7 +877,7 @@
       ],
       "content_sha256": "c0f27d2d51544bb980e4262ba061cb59eab39124a869f201e04a9f64f96a3c15",
       "last_changed_on": "2027-01-01",
-      "last_checked_on": "2027-01-01",
+      "last_checked_on": "2027-01-02",
       "status": "ok",
       "lines": [
         "IRAS | Displaying and quoting prices",
@@ -1139,7 +1139,7 @@
       ],
       "content_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
       "last_changed_on": "2026-12-15",
-      "last_checked_on": "2027-01-01",
+      "last_checked_on": "2027-01-02",
       "status": "ok",
       "lines": []
     },
@@ -1150,7 +1150,7 @@
       ],
       "content_sha256": "3a797865f97508a555ee47fa666c5aa40e609bdc0079ced6490a089019eb132a",
       "last_changed_on": "2026-12-05",
-      "last_checked_on": "2027-01-01",
+      "last_checked_on": "2027-01-02",
       "status": "ok",
       "lines": [
         "Running a limited company: your responsibilities: Signs, stationery and promotional material - GOV.UK",
@@ -1309,7 +1309,7 @@
       ],
       "content_sha256": "0bcc33f25ecb019278809debb43ddd0e313de33e1ecc721559bce6385ccf695c",
       "last_changed_on": "2026-12-12",
-      "last_checked_on": "2027-01-01",
+      "last_checked_on": "2027-01-02",
       "status": "error",
       "error": "HTTPError: HTTP Error 403: Forbidden",
       "lines": [
@@ -1511,7 +1511,7 @@
       ],
       "content_sha256": "0d85dc070e0e8811cfcb092a9ec0595c54b907da26a43874d540e303743f41bb",
       "last_changed_on": "2026-12-12",
-      "last_checked_on": "2027-01-01",
+      "last_checked_on": "2027-01-02",
       "status": "error",
       "error": "HTTPError: HTTP Error 403: Forbidden",
       "lines": [
@@ -1631,7 +1631,7 @@
       ],
       "content_sha256": null,
       "last_changed_on": "2026-12-07",
-      "last_checked_on": "2027-01-01",
+      "last_checked_on": "2027-01-02",
       "status": "error",
       "error": "HTTPError: HTTP Error 403: Forbidden",
       "lines": []
@@ -1643,7 +1643,7 @@
       ],
       "content_sha256": "1b51a13f0d83846236dd566147102142723db13df6318109a968ea7e589fbda4",
       "last_changed_on": "2026-12-07",
-      "last_checked_on": "2027-01-01",
+      "last_checked_on": "2027-01-02",
       "status": "ok",
       "lines": [
         "%PDF-1.5",
